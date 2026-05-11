@@ -7,16 +7,21 @@ export default function AccountPage() {
   const [fullName, setFullName] = useState("");
   const [email, setEmail] = useState("");
   const [role, setRole] = useState("");
+  const [plan, setPlan] = useState("free");
   const [joinedAt, setJoinedAt] = useState("");
   const [newPassword, setNewPassword] = useState("");
   const [confirmPassword, setConfirmPassword] = useState("");
   const [loading, setLoading] = useState(true);
   const [saving, setSaving] = useState(false);
   const [changingPassword, setChangingPassword] = useState(false);
+  const [cancelling, setCancelling] = useState(false);
   const [profileSuccess, setProfileSuccess] = useState(false);
   const [passwordSuccess, setPasswordSuccess] = useState(false);
+  const [cancelSuccess, setCancelSuccess] = useState(false);
   const [error, setError] = useState("");
   const [passwordError, setPasswordError] = useState("");
+  const [cancelError, setCancelError] = useState("");
+  const [showCancelConfirm, setShowCancelConfirm] = useState(false);
   const supabase = createClient();
 
   useEffect(() => {
@@ -35,6 +40,7 @@ export default function AccountPage() {
       setEmail(profile?.email ?? user.email ?? "");
       setFullName(profile?.full_name ?? "");
       setRole(profile?.role ?? "user");
+      setPlan(profile?.plan ?? "free");
       setJoinedAt(profile?.created_at ?? "");
       setLoading(false);
     }
@@ -93,6 +99,32 @@ export default function AccountPage() {
       setTimeout(() => setPasswordSuccess(false), 3000);
     }
     setChangingPassword(false);
+  }
+
+  async function handleCancelSubscription() {
+    setCancelling(true);
+    setCancelError("");
+
+    try {
+      const res = await fetch("/api/stripe/cancel", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+      });
+
+      const json = await res.json();
+
+      if (!res.ok) throw new Error(json.error ?? "Cancellation failed");
+
+      setCancelSuccess(true);
+      setShowCancelConfirm(false);
+      setTimeout(() => setCancelSuccess(false), 5000);
+    } catch (err) {
+      setCancelError(
+        err instanceof Error ? err.message : "Cancellation failed",
+      );
+    } finally {
+      setCancelling(false);
+    }
   }
 
   const inputStyle = {
@@ -217,7 +249,7 @@ export default function AccountPage() {
             <p style={{ color: "#6b7280", fontSize: 13, margin: "0 0 6px" }}>
               {email}
             </p>
-            <div style={{ display: "flex", gap: 8 }}>
+            <div style={{ display: "flex", gap: 8, flexWrap: "wrap" }}>
               <span
                 style={{
                   background:
@@ -233,6 +265,22 @@ export default function AccountPage() {
                 }}
               >
                 {role.toUpperCase()}
+              </span>
+              <span
+                style={{
+                  background:
+                    plan === "pro"
+                      ? "rgba(99,102,241,0.1)"
+                      : "rgba(107,114,128,0.1)",
+                  color: plan === "pro" ? "#818cf8" : "#9ca3af",
+                  fontSize: 11,
+                  fontWeight: 600,
+                  padding: "2px 8px",
+                  borderRadius: 20,
+                  letterSpacing: "0.05em",
+                }}
+              >
+                {plan.toUpperCase()}
               </span>
               {joinedAt && (
                 <span style={{ color: "#4b5563", fontSize: 12 }}>
@@ -332,6 +380,7 @@ export default function AccountPage() {
           border: "1px solid #1f1f2e",
           borderRadius: 16,
           padding: 28,
+          marginBottom: 20,
         }}
       >
         <h2
@@ -432,6 +481,164 @@ export default function AccountPage() {
           </button>
         </div>
       </div>
+
+      {/* Subscription card — only show for pro users */}
+      {plan === "pro" && (
+        <div
+          style={{
+            background: "#0d0d14",
+            border: "1px solid #1f1f2e",
+            borderRadius: 16,
+            padding: 28,
+          }}
+        >
+          <h2
+            style={{
+              color: "#fff",
+              fontSize: 16,
+              fontWeight: 700,
+              margin: "0 0 6px",
+            }}
+          >
+            Subscription
+          </h2>
+          <p style={{ color: "#6b7280", fontSize: 14, margin: "0 0 20px" }}>
+            You're currently on the Pro plan — $9/month.
+          </p>
+
+          {cancelSuccess && (
+            <div
+              style={{
+                background: "rgba(74,222,128,0.08)",
+                border: "1px solid rgba(74,222,128,0.2)",
+                borderRadius: 8,
+                padding: "10px 14px",
+                color: "#4ade80",
+                fontSize: 13,
+                marginBottom: 16,
+              }}
+            >
+              Your subscription has been cancelled. You'll keep Pro access until
+              the end of your billing period.
+            </div>
+          )}
+
+          {cancelError && (
+            <div
+              style={{
+                background: "rgba(239,68,68,0.08)",
+                border: "1px solid rgba(239,68,68,0.2)",
+                borderRadius: 8,
+                padding: "10px 14px",
+                color: "#f87171",
+                fontSize: 13,
+                marginBottom: 16,
+              }}
+            >
+              {cancelError}
+            </div>
+          )}
+
+          {!showCancelConfirm ? (
+            <button
+              onClick={() => setShowCancelConfirm(true)}
+              style={{
+                padding: "10px 24px",
+                borderRadius: 10,
+                background: "transparent",
+                border: "1px solid #2a2a3d",
+                color: "#f87171",
+                fontSize: 14,
+                fontWeight: 600,
+                cursor: "pointer",
+                transition: "all 0.15s",
+              }}
+              onMouseEnter={(e) => {
+                (e.currentTarget as HTMLButtonElement).style.borderColor =
+                  "#f87171";
+                (e.currentTarget as HTMLButtonElement).style.background =
+                  "rgba(239,68,68,0.08)";
+              }}
+              onMouseLeave={(e) => {
+                (e.currentTarget as HTMLButtonElement).style.borderColor =
+                  "#2a2a3d";
+                (e.currentTarget as HTMLButtonElement).style.background =
+                  "transparent";
+              }}
+            >
+              Cancel subscription
+            </button>
+          ) : (
+            <div
+              style={{
+                background: "rgba(239,68,68,0.05)",
+                border: "1px solid rgba(239,68,68,0.2)",
+                borderRadius: 12,
+                padding: 20,
+              }}
+            >
+              <p
+                style={{
+                  color: "#fff",
+                  fontSize: 14,
+                  fontWeight: 600,
+                  margin: "0 0 6px",
+                }}
+              >
+                Are you sure you want to cancel?
+              </p>
+              <p
+                style={{
+                  color: "#9ca3af",
+                  fontSize: 13,
+                  margin: "0 0 16px",
+                  lineHeight: 1.6,
+                }}
+              >
+                You'll keep Pro access until the end of your current billing
+                period. After that you'll be moved to the Free plan.
+              </p>
+              <div style={{ display: "flex", gap: 12 }}>
+                <button
+                  onClick={handleCancelSubscription}
+                  disabled={cancelling}
+                  style={{
+                    padding: "9px 20px",
+                    borderRadius: 8,
+                    background: "rgba(239,68,68,0.15)",
+                    border: "1px solid rgba(239,68,68,0.3)",
+                    color: "#f87171",
+                    fontSize: 14,
+                    fontWeight: 600,
+                    cursor: cancelling ? "not-allowed" : "pointer",
+                    opacity: cancelling ? 0.7 : 1,
+                  }}
+                >
+                  {cancelling ? "Cancelling..." : "Yes, cancel"}
+                </button>
+                <button
+                  onClick={() => {
+                    setShowCancelConfirm(false);
+                    setCancelError("");
+                  }}
+                  style={{
+                    padding: "9px 20px",
+                    borderRadius: 8,
+                    background: "transparent",
+                    border: "1px solid #2a2a3d",
+                    color: "#9ca3af",
+                    fontSize: 14,
+                    fontWeight: 600,
+                    cursor: "pointer",
+                  }}
+                >
+                  Keep Pro
+                </button>
+              </div>
+            </div>
+          )}
+        </div>
+      )}
     </div>
   );
 }
