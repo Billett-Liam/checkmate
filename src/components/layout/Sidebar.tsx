@@ -1,0 +1,207 @@
+"use client";
+
+import Link from "next/link";
+import { usePathname, useRouter } from "next/navigation";
+import { createClient } from "@/lib/supabase";
+
+const navItems = [
+  {
+    label: "Dashboard",
+    href: "/dashboard",
+    icon: (
+      <svg
+        width="18"
+        height="18"
+        viewBox="0 0 24 24"
+        fill="none"
+        stroke="currentColor"
+        strokeWidth="2"
+      >
+        <rect x="3" y="3" width="7" height="7" rx="1" />
+        <rect x="14" y="3" width="7" height="7" rx="1" />
+        <rect x="3" y="14" width="7" height="7" rx="1" />
+        <rect x="14" y="14" width="7" height="7" rx="1" />
+      </svg>
+    ),
+  },
+  {
+    label: "Plans",
+    href: "/dashboard/plans",
+    icon: (
+      <svg
+        width="18"
+        height="18"
+        viewBox="0 0 24 24"
+        fill="none"
+        stroke="currentColor"
+        strokeWidth="2"
+      >
+        <path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z" />
+      </svg>
+    ),
+  },
+  {
+    label: "Account",
+    href: "/dashboard/account",
+    icon: (
+      <svg
+        width="18"
+        height="18"
+        viewBox="0 0 24 24"
+        fill="none"
+        stroke="currentColor"
+        strokeWidth="2"
+      >
+        <circle cx="12" cy="8" r="4" />
+        <path d="M4 20c0-4 3.6-7 8-7s8 3 8 7" />
+      </svg>
+    ),
+  },
+];
+
+export default function Sidebar() {
+  const pathname = usePathname();
+  const router = useRouter();
+  const supabase = createClient();
+
+  async function handleSignOut() {
+    await supabase.auth.signOut();
+    router.push("/login");
+  }
+
+  return (
+    <aside
+      style={{
+        width: 240,
+        background: "#0d0d14",
+        borderRight: "1px solid #1f1f2e",
+        position: "fixed",
+        top: 0,
+        left: 0,
+        bottom: 0,
+        display: "flex",
+        flexDirection: "column",
+        padding: "24px 16px",
+        zIndex: 10,
+      }}
+    >
+      {/* Logo */}
+      <div
+        style={{
+          display: "flex",
+          alignItems: "center",
+          gap: 10,
+          padding: "0 8px",
+          marginBottom: 32,
+        }}
+      >
+        <div
+          style={{
+            width: 32,
+            height: 32,
+            background: "linear-gradient(135deg, #6366f1, #8b5cf6)",
+            borderRadius: 8,
+            display: "flex",
+            alignItems: "center",
+            justifyContent: "center",
+            flexShrink: 0,
+          }}
+        >
+          <svg
+            width="16"
+            height="16"
+            viewBox="0 0 24 24"
+            fill="none"
+            stroke="white"
+            strokeWidth="2.5"
+          >
+            <path d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z" />
+          </svg>
+        </div>
+        <span
+          style={{
+            color: "#fff",
+            fontSize: 16,
+            fontWeight: 700,
+            letterSpacing: "-0.3px",
+          }}
+        >
+          Checkmate
+        </span>
+      </div>
+
+      {/* Nav */}
+      <nav
+        style={{ flex: 1, display: "flex", flexDirection: "column", gap: 4 }}
+      >
+        {navItems.map(({ label, href, icon }) => {
+          const active = pathname === href;
+          return (
+            <Link
+              key={href}
+              href={href}
+              style={{
+                display: "flex",
+                alignItems: "center",
+                gap: 10,
+                padding: "9px 12px",
+                borderRadius: 10,
+                color: active ? "#fff" : "#6b7280",
+                background: active ? "#1a1a2e" : "transparent",
+                border: active ? "1px solid #2a2a3d" : "1px solid transparent",
+                textDecoration: "none",
+                fontSize: 14,
+                fontWeight: active ? 500 : 400,
+                transition: "all 0.15s",
+              }}
+            >
+              {icon}
+              {label}
+            </Link>
+          );
+        })}
+      </nav>
+
+      {/* Sign out */}
+      <button
+        onClick={handleSignOut}
+        style={{
+          display: "flex",
+          alignItems: "center",
+          gap: 10,
+          padding: "9px 12px",
+          borderRadius: 10,
+          color: "#6b7280",
+          background: "transparent",
+          border: "1px solid transparent",
+          fontSize: 14,
+          cursor: "pointer",
+          width: "100%",
+          transition: "all 0.15s",
+        }}
+        onMouseEnter={(e) => {
+          (e.currentTarget as HTMLButtonElement).style.color = "#f87171";
+          (e.currentTarget as HTMLButtonElement).style.background =
+            "rgba(239,68,68,0.08)";
+        }}
+        onMouseLeave={(e) => {
+          (e.currentTarget as HTMLButtonElement).style.color = "#6b7280";
+          (e.currentTarget as HTMLButtonElement).style.background =
+            "transparent";
+        }}
+      >
+        <svg
+          width="18"
+          height="18"
+          viewBox="0 0 24 24"
+          fill="none"
+          stroke="currentColor"
+          strokeWidth="2"
+        >
+          <path d="M9 21H5a2 2 0 01-2-2V5a2 2 0 012-2h4M16 17l5-5-5-5M21 12H9" />
+        </svg>
+        Sign out
+      </button>
+    </aside>
+  );
+}

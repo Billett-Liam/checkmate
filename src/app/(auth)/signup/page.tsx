@@ -5,6 +5,7 @@ import { createClient } from "@/lib/supabase";
 import Link from "next/link";
 
 export default function SignupPage() {
+  const [fullName, setFullName] = useState("");
   const [email, setEmail] = useState("");
   const [password, setPassword] = useState("");
   const [confirmPassword, setConfirmPassword] = useState("");
@@ -16,6 +17,7 @@ export default function SignupPage() {
   async function handleSignup() {
     setLoading(true);
     setError("");
+
     if (password !== confirmPassword) {
       setError("Passwords do not match");
       setLoading(false);
@@ -26,7 +28,17 @@ export default function SignupPage() {
       setLoading(false);
       return;
     }
-    const { error } = await supabase.auth.signUp({ email, password });
+
+    const { error } = await supabase.auth.signUp({
+      email,
+      password,
+      options: {
+        data: {
+          full_name: fullName,
+        },
+      },
+    });
+
     if (error) {
       setError(error.message);
       setLoading(false);
@@ -52,7 +64,7 @@ export default function SignupPage() {
     return (
       <div
         className="min-h-screen flex items-center justify-center p-4"
-        style={{ background: "#0a0a0f" }}
+        style={{ backgroundColor: "#0a0a0f" }}
       >
         <div
           style={{
@@ -112,15 +124,16 @@ export default function SignupPage() {
     <div
       className="min-h-screen flex items-center justify-center p-4"
       style={{
-        background: "#0a0a0f",
+        backgroundColor: "#0a0a0f",
         backgroundImage: `
-        linear-gradient(rgba(99,102,241,0.03) 1px, transparent 1px),
-        linear-gradient(90deg, rgba(99,102,241,0.03) 1px, transparent 1px)
-      `,
+          linear-gradient(rgba(99,102,241,0.03) 1px, transparent 1px),
+          linear-gradient(90deg, rgba(99,102,241,0.03) 1px, transparent 1px)
+        `,
         backgroundSize: "48px 48px",
       }}
     >
       <div className="w-full max-w-sm">
+        {/* Logo */}
         <div className="text-center mb-10">
           <div className="inline-flex items-center gap-2.5 mb-6">
             <div
@@ -172,6 +185,7 @@ export default function SignupPage() {
           </p>
         </div>
 
+        {/* Card */}
         <div
           style={{
             background: "#111118",
@@ -182,6 +196,13 @@ export default function SignupPage() {
         >
           <div style={{ display: "flex", flexDirection: "column", gap: 16 }}>
             {[
+              {
+                label: "Full Name",
+                type: "text",
+                value: fullName,
+                setter: setFullName,
+                placeholder: "Full name",
+              },
               {
                 label: "Email",
                 type: "email",

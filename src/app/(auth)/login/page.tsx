@@ -32,7 +32,7 @@ export default function LoginPage() {
     <div
       className="min-h-screen flex items-center justify-center p-4"
       style={{
-        background: "#0a0a0f",
+        backgroundColor: "#0a0a0f",
         backgroundImage: `
         linear-gradient(rgba(99,102,241,0.03) 1px, transparent 1px),
         linear-gradient(90deg, rgba(99,102,241,0.03) 1px, transparent 1px)
