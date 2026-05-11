@@ -725,7 +725,7 @@ function Pricing() {
     },
     {
       name: "Pro",
-      price: "$9",
+      price: "£8",
       period: "/month",
       description: "Everything you need for full document checking.",
       features: [
@@ -743,7 +743,7 @@ function Pricing() {
     },
     {
       name: "Credits",
-      price: "$2.99",
+      price: "£2.99",
       period: "/upload",
       description: "Pay per use, no subscription needed.",
       features: [

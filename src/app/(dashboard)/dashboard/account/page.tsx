@@ -503,7 +503,7 @@ export default function AccountPage() {
             Subscription
           </h2>
           <p style={{ color: "#6b7280", fontSize: 14, margin: "0 0 20px" }}>
-            You're currently on the Pro plan — $9/month.
+            You're currently on the Pro plan — £8/month.
           </p>
 
           {cancelSuccess && (

@@ -65,7 +65,7 @@ export default function PlansPage() {
     },
     {
       name: "Pro",
-      price: "$9",
+      price: "£8",
       period: "/month",
       description: "Unlimited AI detection for serious students.",
       current: plan === "pro",
@@ -83,7 +83,7 @@ export default function PlansPage() {
     },
     {
       name: "Credits",
-      price: "$2.99",
+      price: "£2.99",
       period: "/credit",
       description: "Pay per scan, no subscription needed.",
       current: false,
