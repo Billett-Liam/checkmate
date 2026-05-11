@@ -1,15 +1,23 @@
 export type SubmissionStatus = "pending" | "processing" | "complete" | "error";
 
-export interface Submission {
-  id: string;
-  user_id: string;
-  file_name: string;
-  file_url: string;
-  status: SubmissionStatus;
-  ai_score: number | null;
-  similarity_score: number | null;
-  created_at: string;
-  report_data: ReportData | null;
+export interface SentenceResult {
+  text: string;
+  ai_probability: number;
+  classification: "ai" | "possible_ai" | "human";
+}
+
+export interface SimilarityMatch {
+  text: string;
+  likely_source: string;
+  similarity_type: "exact" | "paraphrased" | "common_knowledge";
+  confidence: number;
+}
+
+export interface SimilarityResult {
+  similarity_percentage: number;
+  unique_percentage: number;
+  matches: SimilarityMatch[];
+  summary: string;
 }
 
 export interface ReportData {
@@ -27,8 +35,15 @@ export interface ReportData {
   executive_summary: string;
 }
 
-export interface SentenceResult {
-  text: string;
-  ai_probability: number;
-  classification: "ai" | "possible_ai" | "human";
+export interface Submission {
+  id: string;
+  user_id: string;
+  file_name: string;
+  file_url: string;
+  status: SubmissionStatus;
+  ai_score: number | null;
+  similarity_score: number | null;
+  report_data: ReportData | null;
+  similarity_data: SimilarityResult | null;
+  created_at: string;
 }

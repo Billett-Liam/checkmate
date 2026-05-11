@@ -2,6 +2,7 @@ import { NextRequest, NextResponse } from "next/server";
 import { createServiceClient } from "@/lib/supabase-server";
 import { extractTextFromPDF } from "@/lib/extract-text";
 import { analyzeTextForAI } from "@/lib/analyze";
+import { analyzeTextForSimilarity } from "@/lib/similarity";
 
 export async function POST(request: NextRequest) {
   try {
@@ -30,6 +31,56 @@ export async function POST(request: NextRequest) {
         },
         { status: 404 },
       );
+    }
+
+    // Check user's plan and credits
+    const { data: profile } = await supabase
+      .from("profiles")
+      .select("plan, credits, daily_scans_used, last_scan_date")
+      .eq("id", submission.user_id)
+      .single();
+
+    const today = new Date().toISOString().split("T")[0];
+    const isNewDay = profile?.last_scan_date !== today;
+
+    // Reset daily scans if new day
+    if (isNewDay) {
+      await supabase
+        .from("profiles")
+        .update({ daily_scans_used: 0, last_scan_date: today })
+        .eq("id", submission.user_id);
+    }
+
+    const dailyScansUsed = isNewDay ? 0 : (profile?.daily_scans_used ?? 0);
+
+    // Gate check
+    if (profile?.plan !== "pro") {
+      if ((profile?.credits ?? 0) > 0) {
+        // Deduct a credit
+        await supabase
+          .from("profiles")
+          .update({ credits: (profile?.credits ?? 1) - 1 })
+          .eq("id", submission.user_id);
+      } else if (dailyScansUsed >= 1) {
+        await supabase
+          .from("submissions")
+          .update({ status: "error" })
+          .eq("id", submissionId);
+        return NextResponse.json(
+          {
+            error:
+              "Daily limit reached. Upgrade to Pro or purchase credits to continue.",
+            code: "LIMIT_REACHED",
+          },
+          { status: 403 },
+        );
+      } else {
+        // Free scan — increment daily count
+        await supabase
+          .from("profiles")
+          .update({ daily_scans_used: dailyScansUsed + 1 })
+          .eq("id", submission.user_id);
+      }
     }
 
     // Mark as processing
@@ -77,10 +128,13 @@ export async function POST(request: NextRequest) {
       );
     }
 
-    // Analyse with Claude
-    let analysis;
+    // Run AI analysis and similarity analysis in parallel
+    let analysis, similarityAnalysis;
     try {
-      analysis = await analyzeTextForAI(text);
+      [analysis, similarityAnalysis] = await Promise.all([
+        analyzeTextForAI(text),
+        analyzeTextForSimilarity(text),
+      ]);
     } catch (analysisError) {
       console.error("Analysis error:", analysisError);
       await supabase
@@ -105,7 +159,9 @@ export async function POST(request: NextRequest) {
       .update({
         status: "complete",
         ai_score: analysis.ai_percentage,
+        similarity_score: similarityAnalysis.similarity_percentage,
         report_data: analysis,
+        similarity_data: similarityAnalysis,
       })
       .eq("id", submissionId);
 
@@ -120,7 +176,7 @@ export async function POST(request: NextRequest) {
       );
     }
 
-    return NextResponse.json({ success: true, analysis });
+    return NextResponse.json({ success: true, analysis, similarityAnalysis });
   } catch (error) {
     console.error("Processing error:", error);
     return NextResponse.json(

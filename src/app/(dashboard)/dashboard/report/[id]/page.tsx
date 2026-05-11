@@ -362,7 +362,6 @@ export default function ReportPage() {
                 <div
                   style={{ display: "flex", flexDirection: "column", gap: 16 }}
                 >
-                  {/* Executive summary */}
                   {report.executive_summary && (
                     <div
                       style={{
@@ -396,7 +395,6 @@ export default function ReportPage() {
                     </div>
                   )}
 
-                  {/* Stats grid */}
                   <div
                     style={{
                       display: "grid",
@@ -450,7 +448,6 @@ export default function ReportPage() {
                     ))}
                   </div>
 
-                  {/* Legend */}
                   <div
                     style={{
                       background: "#0a0a0f",
@@ -541,7 +538,6 @@ export default function ReportPage() {
 
           {/* Right panel */}
           <div style={{ display: "flex", flexDirection: "column", gap: 16 }}>
-            {/* Donut */}
             <div
               style={{
                 background: "#0d0d14",
@@ -569,7 +565,6 @@ export default function ReportPage() {
               </p>
             </div>
 
-            {/* Breakdown */}
             <div
               style={{
                 background: "#0d0d14",
@@ -642,7 +637,6 @@ export default function ReportPage() {
               ))}
             </div>
 
-            {/* Assessment */}
             <div
               style={{
                 background: "#0d0d14",
@@ -703,38 +697,330 @@ export default function ReportPage() {
         /* Similarity view */
         <div
           style={{
-            background: "#0d0d14",
-            border: "1px solid #1f1f2e",
-            borderRadius: 16,
-            padding: 40,
-            textAlign: "center",
+            display: "grid",
+            gridTemplateColumns: "1fr 340px",
+            gap: 24,
+            alignItems: "start",
           }}
         >
-          <svg
-            width="48"
-            height="48"
-            viewBox="0 0 24 24"
-            fill="none"
-            stroke="#374151"
-            strokeWidth="1.5"
-            style={{ margin: "0 auto 16px", display: "block" }}
-          >
-            <path d="M9 12h6m-6 4h6m2 5H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z" />
-          </svg>
-          <h3
+          {/* Left — matches */}
+          <div
             style={{
-              color: "#fff",
-              fontSize: 18,
-              fontWeight: 600,
-              margin: "0 0 8px",
+              background: "#0d0d14",
+              border: "1px solid #1f1f2e",
+              borderRadius: 16,
+              overflow: "hidden",
             }}
           >
-            Similarity Report
-          </h3>
-          <p style={{ color: "#6b7280", fontSize: 14, margin: 0 }}>
-            Similarity detection is coming soon. This will show plagiarism
-            percentages and matched sources.
-          </p>
+            <div
+              style={{
+                padding: "16px 24px",
+                borderBottom: "1px solid #1f1f2e",
+              }}
+            >
+              <h2
+                style={{
+                  color: "#fff",
+                  fontSize: 16,
+                  fontWeight: 700,
+                  margin: 0,
+                }}
+              >
+                Matched Passages
+              </h2>
+            </div>
+            <div style={{ padding: 24 }}>
+              {!submission.similarity_data ? (
+                <div style={{ textAlign: "center", padding: 40 }}>
+                  <p style={{ color: "#6b7280", fontSize: 14, margin: 0 }}>
+                    Similarity data not available. Re-upload your document to
+                    generate a similarity report.
+                  </p>
+                </div>
+              ) : submission.similarity_data.matches.length === 0 ? (
+                <div style={{ textAlign: "center", padding: 40 }}>
+                  <svg
+                    width="40"
+                    height="40"
+                    viewBox="0 0 24 24"
+                    fill="none"
+                    stroke="#374151"
+                    strokeWidth="1.5"
+                    style={{ margin: "0 auto 12px", display: "block" }}
+                  >
+                    <path d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z" />
+                  </svg>
+                  <p
+                    style={{
+                      color: "#4ade80",
+                      fontSize: 14,
+                      fontWeight: 600,
+                      margin: "0 0 4px",
+                    }}
+                  >
+                    No matches found
+                  </p>
+                  <p style={{ color: "#6b7280", fontSize: 13, margin: 0 }}>
+                    No suspicious passages were detected in this document.
+                  </p>
+                </div>
+              ) : (
+                <div
+                  style={{ display: "flex", flexDirection: "column", gap: 12 }}
+                >
+                  {submission.similarity_data.matches.map((match, i) => {
+                    const typeColors = {
+                      exact: {
+                        bg: "rgba(239,68,68,0.08)",
+                        border: "rgba(239,68,68,0.2)",
+                        badge: "#f87171",
+                        badgeBg: "rgba(239,68,68,0.1)",
+                      },
+                      paraphrased: {
+                        bg: "rgba(251,191,36,0.06)",
+                        border: "rgba(251,191,36,0.2)",
+                        badge: "#fbbf24",
+                        badgeBg: "rgba(251,191,36,0.1)",
+                      },
+                      common_knowledge: {
+                        bg: "rgba(107,114,128,0.06)",
+                        border: "rgba(107,114,128,0.2)",
+                        badge: "#9ca3af",
+                        badgeBg: "rgba(107,114,128,0.1)",
+                      },
+                    };
+                    const c = typeColors[match.similarity_type];
+                    return (
+                      <div
+                        key={i}
+                        style={{
+                          background: c.bg,
+                          border: `1px solid ${c.border}`,
+                          borderRadius: 10,
+                          padding: "14px 16px",
+                        }}
+                      >
+                        <div
+                          style={{
+                            display: "flex",
+                            justifyContent: "space-between",
+                            alignItems: "center",
+                            marginBottom: 8,
+                            gap: 8,
+                          }}
+                        >
+                          <span
+                            style={{
+                              background: c.badgeBg,
+                              color: c.badge,
+                              fontSize: 11,
+                              fontWeight: 600,
+                              padding: "2px 8px",
+                              borderRadius: 20,
+                              whiteSpace: "nowrap",
+                              flexShrink: 0,
+                              letterSpacing: "0.05em",
+                            }}
+                          >
+                            {match.similarity_type
+                              .replace("_", " ")
+                              .toUpperCase()}
+                          </span>
+                          <span
+                            style={{
+                              color: c.badge,
+                              fontSize: 12,
+                              fontWeight: 600,
+                            }}
+                          >
+                            {match.confidence}% confidence
+                          </span>
+                        </div>
+                        <p
+                          style={{
+                            color: "#d1d5db",
+                            fontSize: 14,
+                            lineHeight: 1.6,
+                            margin: "0 0 8px",
+                          }}
+                        >
+                          "{match.text}"
+                        </p>
+                        <p
+                          style={{ color: "#6b7280", fontSize: 12, margin: 0 }}
+                        >
+                          <span style={{ color: "#9ca3af" }}>
+                            Likely source:
+                          </span>{" "}
+                          {match.likely_source}
+                        </p>
+                      </div>
+                    );
+                  })}
+                </div>
+              )}
+            </div>
+          </div>
+
+          {/* Right panel */}
+          <div style={{ display: "flex", flexDirection: "column", gap: 16 }}>
+            <div
+              style={{
+                background: "#0d0d14",
+                border: "1px solid #1f1f2e",
+                borderRadius: 16,
+                padding: 24,
+                textAlign: "center",
+              }}
+            >
+              <DonutChart
+                percentage={
+                  submission.similarity_data?.similarity_percentage ?? 0
+                }
+                label="Similarity"
+                color={
+                  (submission.similarity_data?.similarity_percentage ?? 0) > 30
+                    ? "#f87171"
+                    : (submission.similarity_data?.similarity_percentage ?? 0) >
+                        15
+                      ? "#fbbf24"
+                      : "#4ade80"
+                }
+              />
+              <p
+                style={{
+                  color: "#6b7280",
+                  fontSize: 12,
+                  margin: "16px 0 0",
+                  lineHeight: 1.5,
+                }}
+              >
+                Estimated percentage of content matching external sources.
+              </p>
+            </div>
+
+            <div
+              style={{
+                background: "#0d0d14",
+                border: "1px solid #1f1f2e",
+                borderRadius: 16,
+                padding: 24,
+              }}
+            >
+              <p
+                style={{
+                  color: "#6b7280",
+                  fontSize: 11,
+                  fontWeight: 500,
+                  margin: "0 0 14px",
+                  letterSpacing: "0.05em",
+                }}
+              >
+                BREAKDOWN
+              </p>
+              {[
+                {
+                  label: "Similar Content",
+                  value: submission.similarity_data?.similarity_percentage ?? 0,
+                  color: "#f87171",
+                },
+                {
+                  label: "Unique Content",
+                  value: submission.similarity_data?.unique_percentage ?? 100,
+                  color: "#4ade80",
+                },
+              ].map(({ label, value, color }) => (
+                <div key={label} style={{ marginBottom: 12 }}>
+                  <div
+                    style={{
+                      display: "flex",
+                      justifyContent: "space-between",
+                      marginBottom: 4,
+                    }}
+                  >
+                    <span style={{ color: "#9ca3af", fontSize: 13 }}>
+                      {label}
+                    </span>
+                    <span style={{ color, fontSize: 13, fontWeight: 600 }}>
+                      {value}%
+                    </span>
+                  </div>
+                  <div
+                    style={{
+                      background: "#1f1f2e",
+                      borderRadius: 4,
+                      height: 6,
+                    }}
+                  >
+                    <div
+                      style={{
+                        background: color,
+                        borderRadius: 4,
+                        height: 6,
+                        width: `${value}%`,
+                        transition: "width 1s ease",
+                      }}
+                    />
+                  </div>
+                </div>
+              ))}
+            </div>
+
+            {submission.similarity_data?.summary && (
+              <div
+                style={{
+                  background: "#0d0d14",
+                  border: "1px solid #1f1f2e",
+                  borderRadius: 16,
+                  padding: 24,
+                }}
+              >
+                <p
+                  style={{
+                    color: "#6b7280",
+                    fontSize: 11,
+                    fontWeight: 500,
+                    margin: "0 0 10px",
+                    letterSpacing: "0.05em",
+                  }}
+                >
+                  SUMMARY
+                </p>
+                <p
+                  style={{
+                    color: "#9ca3af",
+                    fontSize: 13,
+                    lineHeight: 1.6,
+                    margin: 0,
+                  }}
+                >
+                  {submission.similarity_data.summary}
+                </p>
+              </div>
+            )}
+
+            <div
+              style={{
+                background: "rgba(99,102,241,0.05)",
+                border: "1px solid rgba(99,102,241,0.15)",
+                borderRadius: 12,
+                padding: 16,
+              }}
+            >
+              <p
+                style={{
+                  color: "#818cf8",
+                  fontSize: 12,
+                  lineHeight: 1.6,
+                  margin: 0,
+                }}
+              >
+                <strong>Note:</strong> Similarity detection is powered by Claude
+                AI and is not connected to Turnitin's database. Results should
+                be used as a guide only.
+              </p>
+            </div>
+          </div>
         </div>
       )}
     </div>
