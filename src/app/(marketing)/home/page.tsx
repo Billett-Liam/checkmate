@@ -6,6 +6,7 @@ import Link from "next/link";
 function Navbar() {
   return (
     <nav
+      className="nav-bar"
       style={{
         position: "fixed",
         top: 0,
@@ -22,7 +23,6 @@ function Navbar() {
         height: 64,
       }}
     >
-      {/* Logo */}
       <div style={{ display: "flex", alignItems: "center", gap: 10 }}>
         <div
           style={{
@@ -58,8 +58,10 @@ function Navbar() {
         </span>
       </div>
 
-      {/* Nav links */}
-      <div style={{ display: "flex", alignItems: "center", gap: 32 }}>
+      <div
+        className="nav-links"
+        style={{ display: "flex", alignItems: "center", gap: 32 }}
+      >
         {["Features", "How it works", "Pricing", "FAQ"].map((item) => (
           <a
             key={item}
@@ -70,19 +72,14 @@ function Navbar() {
               textDecoration: "none",
               transition: "color 0.15s",
             }}
-            onMouseEnter={(e) => {
-              e.currentTarget.style.color = "#fff";
-            }}
-            onMouseLeave={(e) => {
-              e.currentTarget.style.color = "#9ca3af";
-            }}
+            onMouseEnter={(e) => (e.currentTarget.style.color = "#fff")}
+            onMouseLeave={(e) => (e.currentTarget.style.color = "#9ca3af")}
           >
             {item}
           </a>
         ))}
       </div>
 
-      {/* CTA */}
       <div style={{ display: "flex", alignItems: "center", gap: 12 }}>
         <Link
           href="/login"
@@ -120,6 +117,7 @@ function Navbar() {
 function Hero() {
   return (
     <section
+      className="hero-section"
       style={{
         minHeight: "100vh",
         display: "flex",
@@ -131,7 +129,6 @@ function Hero() {
         overflow: "hidden",
       }}
     >
-      {/* Grid background */}
       <div
         style={{
           position: "absolute",
@@ -143,8 +140,6 @@ function Hero() {
           backgroundSize: "48px 48px",
         }}
       />
-
-      {/* Glow */}
       <div
         style={{
           position: "absolute",
@@ -158,9 +153,7 @@ function Hero() {
           pointerEvents: "none",
         }}
       />
-
       <div style={{ position: "relative", maxWidth: 800 }}>
-        {/* Badge */}
         <div
           style={{
             display: "inline-flex",
@@ -187,6 +180,7 @@ function Hero() {
         </div>
 
         <h1
+          className="hero-title"
           style={{
             color: "#fff",
             fontSize: 72,
@@ -240,7 +234,6 @@ function Hero() {
               textDecoration: "none",
               padding: "14px 32px",
               borderRadius: 12,
-              transition: "opacity 0.15s",
               display: "inline-block",
             }}
           >
@@ -256,15 +249,12 @@ function Hero() {
               textDecoration: "none",
               padding: "14px 32px",
               borderRadius: 12,
-              transition: "all 0.15s",
               display: "inline-block",
             }}
           >
             See how it works
           </a>
         </div>
-
-        {/* Social proof */}
         <p style={{ color: "#4b5563", fontSize: 13, marginTop: 32 }}>
           Free to get started · No credit card required
         </p>
@@ -354,6 +344,7 @@ function HowItWorks() {
   return (
     <section
       id="how-it-works"
+      className="section-pad"
       style={{ padding: "100px 40px", maxWidth: 1100, margin: "0 auto" }}
     >
       <div style={{ textAlign: "center", marginBottom: 64 }}>
@@ -369,6 +360,7 @@ function HowItWorks() {
           HOW IT WORKS
         </p>
         <h2
+          className="section-title"
           style={{
             color: "#fff",
             fontSize: 44,
@@ -384,8 +376,8 @@ function HowItWorks() {
           does.
         </p>
       </div>
-
       <div
+        className="how-grid"
         style={{
           display: "grid",
           gridTemplateColumns: "repeat(4, 1fr)",
@@ -580,6 +572,7 @@ function Features() {
   return (
     <section
       id="features"
+      className="section-pad"
       style={{
         padding: "100px 40px",
         backgroundColor: "#0d0d14",
@@ -601,6 +594,7 @@ function Features() {
             FEATURES
           </p>
           <h2
+            className="section-title"
             style={{
               color: "#fff",
               fontSize: 44,
@@ -616,8 +610,8 @@ function Features() {
             will see.
           </p>
         </div>
-
         <div
+          className="features-grid"
           style={{
             display: "grid",
             gridTemplateColumns: "repeat(3, 1fr)",
@@ -632,7 +626,6 @@ function Features() {
                 border: "1px solid #1f1f2e",
                 borderRadius: 16,
                 padding: 28,
-                transition: "border-color 0.15s",
               }}
             >
               <div
@@ -764,6 +757,7 @@ function Pricing() {
   return (
     <section
       id="pricing"
+      className="section-pad"
       style={{ padding: "100px 40px", maxWidth: 1100, margin: "0 auto" }}
     >
       <div style={{ textAlign: "center", marginBottom: 64 }}>
@@ -779,6 +773,7 @@ function Pricing() {
           PRICING
         </p>
         <h2
+          className="section-title"
           style={{
             color: "#fff",
             fontSize: 44,
@@ -793,8 +788,8 @@ function Pricing() {
           Start free, upgrade when you need more.
         </p>
       </div>
-
       <div
+        className="pricing-grid"
         style={{
           display: "grid",
           gridTemplateColumns: "repeat(3, 1fr)",
@@ -833,7 +828,6 @@ function Pricing() {
                 MOST POPULAR
               </div>
             )}
-
             <div style={{ marginBottom: 24 }}>
               <h3
                 style={{
@@ -859,7 +853,6 @@ function Pricing() {
                 )}
               </div>
             </div>
-
             <div
               style={{
                 borderTop: "1px solid #1f1f2e",
@@ -912,7 +905,6 @@ function Pricing() {
                 </div>
               ))}
             </div>
-
             <Link
               href={plan.href}
               style={{
@@ -928,7 +920,6 @@ function Pricing() {
                 fontSize: 14,
                 fontWeight: 600,
                 textDecoration: "none",
-                transition: "all 0.15s",
               }}
             >
               {plan.cta} →
@@ -979,6 +970,7 @@ function FAQ() {
   return (
     <section
       id="faq"
+      className="section-pad"
       style={{
         padding: "100px 40px",
         backgroundColor: "#0d0d14",
@@ -999,6 +991,7 @@ function FAQ() {
             FAQ
           </p>
           <h2
+            className="section-title"
             style={{
               color: "#fff",
               fontSize: 44,
@@ -1010,7 +1003,6 @@ function FAQ() {
             Frequently asked questions
           </h2>
         </div>
-
         <div style={{ display: "flex", flexDirection: "column", gap: 12 }}>
           {faqs.map((faq, i) => (
             <div
@@ -1137,6 +1129,23 @@ function Footer() {
 export default function HomePage() {
   return (
     <div style={{ backgroundColor: "#0a0a0f", minHeight: "100vh" }}>
+      <style>{`
+        @media (max-width: 768px) {
+          .hero-title { font-size: 40px !important; letter-spacing: -1px !important; }
+          .hero-section { padding: 100px 20px 60px !important; }
+          .how-grid { grid-template-columns: 1fr 1fr !important; }
+          .features-grid { grid-template-columns: 1fr !important; }
+          .pricing-grid { grid-template-columns: 1fr !important; }
+          .nav-links { display: none !important; }
+          .nav-bar { padding: 0 20px !important; }
+          .section-pad { padding: 60px 20px !important; }
+          .section-title { font-size: 28px !important; }
+        }
+        @media (max-width: 480px) {
+          .how-grid { grid-template-columns: 1fr !important; }
+          .hero-title { font-size: 32px !important; }
+        }
+      `}</style>
       <Navbar />
       <Hero />
       <HowItWorks />

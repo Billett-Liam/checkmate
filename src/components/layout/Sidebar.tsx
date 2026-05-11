@@ -10,6 +10,7 @@ export default function Sidebar() {
   const router = useRouter();
   const supabase = createClient();
   const [isAdmin, setIsAdmin] = useState(false);
+  const [mobileOpen, setMobileOpen] = useState(false);
 
   useEffect(() => {
     async function checkRole() {
@@ -26,6 +27,11 @@ export default function Sidebar() {
     }
     checkRole();
   }, []);
+
+  // Close mobile menu on route change
+  useEffect(() => {
+    setMobileOpen(false);
+  }, [pathname]);
 
   const navItems = [
     {
@@ -109,65 +115,69 @@ export default function Sidebar() {
     router.push("/login");
   }
 
-  return (
-    <aside
-      style={{
-        width: 240,
-        background: "#0d0d14",
-        borderRight: "1px solid #1f1f2e",
-        position: "fixed",
-        top: 0,
-        left: 0,
-        bottom: 0,
-        display: "flex",
-        flexDirection: "column",
-        padding: "24px 16px",
-        zIndex: 10,
-      }}
-    >
+  const SidebarContent = () => (
+    <>
       {/* Logo */}
       <div
         style={{
           display: "flex",
           alignItems: "center",
-          gap: 10,
+          justifyContent: "space-between",
           padding: "0 8px",
           marginBottom: 32,
         }}
       >
-        <div
-          style={{
-            width: 32,
-            height: 32,
-            background: "linear-gradient(135deg, #6366f1, #8b5cf6)",
-            borderRadius: 8,
-            display: "flex",
-            alignItems: "center",
-            justifyContent: "center",
-            flexShrink: 0,
-          }}
-        >
-          <svg
-            width="16"
-            height="16"
-            viewBox="0 0 24 24"
-            fill="none"
-            stroke="white"
-            strokeWidth="2.5"
+        <div style={{ display: "flex", alignItems: "center", gap: 10 }}>
+          <div
+            style={{
+              width: 32,
+              height: 32,
+              background: "linear-gradient(135deg, #6366f1, #8b5cf6)",
+              borderRadius: 8,
+              display: "flex",
+              alignItems: "center",
+              justifyContent: "center",
+              flexShrink: 0,
+            }}
           >
-            <path d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z" />
-          </svg>
+            <svg
+              width="16"
+              height="16"
+              viewBox="0 0 24 24"
+              fill="none"
+              stroke="white"
+              strokeWidth="2.5"
+            >
+              <path d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z" />
+            </svg>
+          </div>
+          <span
+            style={{
+              color: "#fff",
+              fontSize: 16,
+              fontWeight: 700,
+              letterSpacing: "-0.3px",
+            }}
+          >
+            Checkmate
+          </span>
         </div>
-        <span
+        {/* Close button — mobile only */}
+        <button
+          onClick={() => setMobileOpen(false)}
           style={{
-            color: "#fff",
-            fontSize: 16,
-            fontWeight: 700,
-            letterSpacing: "-0.3px",
+            display: "none",
+            background: "transparent",
+            border: "none",
+            color: "#6b7280",
+            cursor: "pointer",
+            fontSize: 20,
+            padding: 4,
           }}
+          className="mobile-close"
         >
-          Checkmate
-        </span>
+          ×
+        </button>
       </div>
 
       {/* Nav */}
@@ -260,6 +270,148 @@ export default function Sidebar() {
         </svg>
         Sign out
       </button>
-    </aside>
+    </>
+  );
+
+  return (
+    <>
+      <style>{`
+        @media (max-width: 768px) {
+          .desktop-sidebar { display: none !important; }
+          .mobile-topbar { display: flex !important; }
+          .mobile-sidebar { display: flex !important; }
+          .mobile-close { display: block !important; }
+          .dashboard-main { margin-left: 0 !important; padding: 16px !important; padding-top: 72px !important; }
+        }
+        @media (min-width: 769px) {
+          .mobile-topbar { display: none !important; }
+          .mobile-sidebar-overlay { display: none !important; }
+        }
+      `}</style>
+
+      {/* Desktop sidebar */}
+      <aside
+        className="desktop-sidebar"
+        style={{
+          width: 240,
+          background: "#0d0d14",
+          borderRight: "1px solid #1f1f2e",
+          position: "fixed",
+          top: 0,
+          left: 0,
+          bottom: 0,
+          display: "flex",
+          flexDirection: "column",
+          padding: "24px 16px",
+          zIndex: 10,
+        }}
+      >
+        <SidebarContent />
+      </aside>
+
+      {/* Mobile top bar */}
+      <div
+        className="mobile-topbar"
+        style={{
+          display: "none",
+          position: "fixed",
+          top: 0,
+          left: 0,
+          right: 0,
+          zIndex: 40,
+          background: "#0d0d14",
+          borderBottom: "1px solid #1f1f2e",
+          padding: "0 16px",
+          height: 60,
+          alignItems: "center",
+          justifyContent: "space-between",
+        }}
+      >
+        <div style={{ display: "flex", alignItems: "center", gap: 8 }}>
+          <div
+            style={{
+              width: 28,
+              height: 28,
+              background: "linear-gradient(135deg, #6366f1, #8b5cf6)",
+              borderRadius: 7,
+              display: "flex",
+              alignItems: "center",
+              justifyContent: "center",
+            }}
+          >
+            <svg
+              width="14"
+              height="14"
+              viewBox="0 0 24 24"
+              fill="none"
+              stroke="white"
+              strokeWidth="2.5"
+            >
+              <path d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z" />
+            </svg>
+          </div>
+          <span style={{ color: "#fff", fontSize: 15, fontWeight: 700 }}>
+            Checkmate
+          </span>
+        </div>
+        <button
+          onClick={() => setMobileOpen(true)}
+          style={{
+            background: "transparent",
+            border: "1px solid #2a2a3d",
+            borderRadius: 8,
+            padding: "6px 10px",
+            color: "#9ca3af",
+            cursor: "pointer",
+          }}
+        >
+          <svg
+            width="18"
+            height="18"
+            viewBox="0 0 24 24"
+            fill="none"
+            stroke="currentColor"
+            strokeWidth="2"
+          >
+            <path d="M3 12h18M3 6h18M3 18h18" />
+          </svg>
+        </button>
+      </div>
+
+      {/* Mobile sidebar overlay */}
+      {mobileOpen && (
+        <div
+          className="mobile-sidebar-overlay"
+          onClick={() => setMobileOpen(false)}
+          style={{
+            position: "fixed",
+            inset: 0,
+            zIndex: 45,
+            background: "rgba(0,0,0,0.6)",
+          }}
+        />
+      )}
+
+      {/* Mobile sidebar drawer */}
+      <aside
+        className="mobile-sidebar"
+        style={{
+          display: "none",
+          width: 260,
+          background: "#0d0d14",
+          borderRight: "1px solid #1f1f2e",
+          position: "fixed",
+          top: 0,
+          left: mobileOpen ? 0 : -260,
+          bottom: 0,
+          flexDirection: "column",
+          padding: "24px 16px",
+          zIndex: 50,
+          transition: "left 0.25s ease",
+        }}
+      >
+        <SidebarContent />
+      </aside>
+    </>
   );
 }

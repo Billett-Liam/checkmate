@@ -147,8 +147,20 @@ export default function DashboardPage() {
 
   return (
     <div>
+      <style>{`
+        @media (max-width: 768px) {
+          .dashboard-header { flex-direction: column !important; align-items: flex-start !important; gap: 16px !important; }
+          .dashboard-actions { width: 100%; justify-content: flex-start !important; }
+          .stats-grid { grid-template-columns: 1fr 1fr !important; }
+        }
+        @media (max-width: 480px) {
+          .stats-grid { grid-template-columns: 1fr !important; }
+        }
+      `}</style>
+
       {/* Header */}
       <div
+        className="dashboard-header"
         style={{
           display: "flex",
           justifyContent: "space-between",
@@ -163,6 +175,7 @@ export default function DashboardPage() {
               alignItems: "center",
               gap: 10,
               marginBottom: 4,
+              flexWrap: "wrap",
             }}
           >
             <h1
@@ -185,7 +198,10 @@ export default function DashboardPage() {
             uploaded
           </p>
         </div>
-        <div style={{ display: "flex", gap: 12, alignItems: "center" }}>
+        <div
+          className="dashboard-actions"
+          style={{ display: "flex", gap: 12, alignItems: "center" }}
+        >
           {profile?.plan !== "pro" && (
             <Link
               href="/dashboard/plans"
@@ -242,13 +258,14 @@ export default function DashboardPage() {
             >
               <path d="M12 5v14M5 12h14" />
             </svg>
-            Upload Document
+            Upload
           </button>
         </div>
       </div>
 
       {/* Stats row */}
       <div
+        className="stats-grid"
         style={{
           display: "grid",
           gridTemplateColumns: "repeat(3, 1fr)",
@@ -266,13 +283,13 @@ export default function DashboardPage() {
             label:
               profile?.plan === "pro"
                 ? "Plan"
-                : (profile?.credits ?? 0 > 0)
+                : (profile?.credits ?? 0) > 0
                   ? "Credits Left"
                   : "Scans Left Today",
             value:
               profile?.plan === "pro"
                 ? "Pro ∞"
-                : (profile?.credits ?? 0 > 0)
+                : (profile?.credits ?? 0) > 0
                   ? profile?.credits
                   : Math.max(0, 1 - (profile?.daily_scans_used ?? 0)),
           },

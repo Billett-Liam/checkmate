@@ -217,8 +217,19 @@ export default function ReportPage() {
 
   return (
     <div>
+      <style>{`
+        @keyframes spin { to { transform: rotate(360deg) } }
+        @media (max-width: 768px) {
+          .report-grid { grid-template-columns: 1fr !important; }
+          .report-topbar { flex-direction: column !important; align-items: flex-start !important; gap: 12px !important; }
+          .report-toggle { width: 100% !important; }
+          .report-toggle button { flex: 1 !important; }
+        }
+      `}</style>
+
       {/* Top bar */}
       <div
+        className="report-topbar"
         style={{
           display: "flex",
           alignItems: "center",
@@ -266,8 +277,8 @@ export default function ReportPage() {
                 letterSpacing: "-0.3px",
               }}
             >
-              {submission.file_name.length > 50
-                ? submission.file_name.slice(0, 50) + "..."
+              {submission.file_name.length > 40
+                ? submission.file_name.slice(0, 40) + "..."
                 : submission.file_name}
             </h1>
             <p style={{ color: "#6b7280", fontSize: 13, margin: 0 }}>
@@ -282,6 +293,7 @@ export default function ReportPage() {
 
         {/* View toggle */}
         <div
+          className="report-toggle"
           style={{
             display: "flex",
             background: "#0d0d14",
@@ -315,6 +327,7 @@ export default function ReportPage() {
 
       {activeView === "ai" ? (
         <div
+          className="report-grid"
           style={{
             display: "grid",
             gridTemplateColumns: "1fr 340px",
@@ -696,6 +709,7 @@ export default function ReportPage() {
       ) : (
         /* Similarity view */
         <div
+          className="report-grid"
           style={{
             display: "grid",
             gridTemplateColumns: "1fr 340px",
