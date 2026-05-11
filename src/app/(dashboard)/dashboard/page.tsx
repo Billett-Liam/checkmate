@@ -1,6 +1,6 @@
 "use client";
 
-import { useEffect, useState } from "react";
+import { useEffect, useState, useCallback } from "react";
 import { createClient } from "@/lib/supabase";
 import { Submission } from "@/types";
 import SubmissionsTable from "@/components/dashboard/SubmissionsTable";
@@ -12,23 +12,33 @@ export default function DashboardPage() {
   const [showUpload, setShowUpload] = useState(false);
   const supabase = createClient();
 
-  async function fetchSubmissions() {
+  const fetchSubmissions = useCallback(async () => {
     const { data } = await supabase
       .from("submissions")
       .select("*")
       .order("created_at", { ascending: false });
     setSubmissions((data as Submission[]) ?? []);
     setLoading(false);
-  }
+  }, [supabase]);
+
+  // Auto-refresh while any submission is processing
+  useEffect(() => {
+    const hasProcessing = submissions.some(
+      (s) => s.status === "pending" || s.status === "processing",
+    );
+    if (!hasProcessing) return;
+    const interval = setInterval(fetchSubmissions, 5000);
+    return () => clearInterval(interval);
+  }, [submissions, fetchSubmissions]);
+
+  useEffect(() => {
+    fetchSubmissions();
+  }, [fetchSubmissions]);
 
   async function handleDelete(id: string) {
     await supabase.from("submissions").delete().eq("id", id);
     setSubmissions((prev) => prev.filter((s) => s.id !== id));
   }
-
-  useEffect(() => {
-    fetchSubmissions();
-  }, []);
 
   return (
     <div>
@@ -98,7 +108,10 @@ export default function DashboardPage() {
         }}
       >
         {[
-          { label: "Total Documents", value: submissions.length },
+          {
+            label: "Total Documents",
+            value: submissions.length,
+          },
           {
             label: "Completed",
             value: submissions.filter((s) => s.status === "complete").length,

@@ -22,6 +22,15 @@ export default function UploadModal({ onClose, onSuccess }: Props) {
       setUploading(true);
       setError("");
 
+      // DEBUG - remove later
+      const {
+        data: { user },
+        error: authError,
+      } = await supabase.auth.getUser();
+      console.log("User:", user);
+      console.log("Auth error:", authError);
+      console.log("User ID:", user?.id);
+
       try {
         const {
           data: { user },
@@ -48,6 +57,23 @@ export default function UploadModal({ onClose, onSuccess }: Props) {
 
         if (dbError) throw dbError;
 
+        // Trigger AI processing
+        const { data: newSubmission } = await supabase
+          .from("submissions")
+          .select("id")
+          .eq("user_id", user.id)
+          .eq("file_name", file.name)
+          .order("created_at", { ascending: false })
+          .limit(1)
+          .single();
+
+        if (newSubmission) {
+          fetch("/api/process", {
+            method: "POST",
+            headers: { "Content-Type": "application/json" },
+            body: JSON.stringify({ submissionId: newSubmission.id }),
+          });
+        }
         onSuccess();
         onClose();
       } catch (err: unknown) {
