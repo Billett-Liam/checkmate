@@ -21,6 +21,10 @@ export interface ReportData {
   total_sentences: number;
   excluded_sentences: number;
   sentences: SentenceResult[];
+  confidence_level: string;
+  classification_label: string;
+  false_positive_risk: string;
+  executive_summary: string;
 }
 
 export interface SentenceResult {
