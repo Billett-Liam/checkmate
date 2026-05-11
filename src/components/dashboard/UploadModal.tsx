@@ -22,15 +22,6 @@ export default function UploadModal({ onClose, onSuccess }: Props) {
       setUploading(true);
       setError("");
 
-      // DEBUG - remove later
-      const {
-        data: { user },
-        error: authError,
-      } = await supabase.auth.getUser();
-      console.log("User:", user);
-      console.log("Auth error:", authError);
-      console.log("User ID:", user?.id);
-
       try {
         const {
           data: { user },
@@ -68,12 +59,23 @@ export default function UploadModal({ onClose, onSuccess }: Props) {
           .single();
 
         if (newSubmission) {
-          fetch("/api/process", {
+          const res = await fetch("/api/process", {
             method: "POST",
             headers: { "Content-Type": "application/json" },
             body: JSON.stringify({ submissionId: newSubmission.id }),
           });
+
+          const json = await res.json();
+
+          if (!res.ok && json.code === "LIMIT_REACHED") {
+            setError(
+              "You've reached your daily limit. Upgrade to Pro or purchase credits to continue.",
+            );
+            setUploading(false);
+            return;
+          }
         }
+
         onSuccess();
         onClose();
       } catch (err: unknown) {
@@ -227,6 +229,18 @@ export default function UploadModal({ onClose, onSuccess }: Props) {
             }}
           >
             {error}
+            {error.includes("daily limit") && (
+              <a
+                href="/dashboard/plans"
+                style={{
+                  color: "#818cf8",
+                  marginLeft: 6,
+                  textDecoration: "underline",
+                }}
+              >
+                View plans →
+              </a>
+            )}
           </div>
         )}
       </div>
