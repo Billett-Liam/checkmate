@@ -26,16 +26,12 @@ export interface AnalysisResult {
 }
 
 function stripNonContentSections(text: string): string {
-  const cutoffPatterns = [
-    /\breferences\b[\s\S]*/i,
-    /\bbibliography\b[\s\S]*/i,
-    /\bworks cited\b[\s\S]*/i,
-    /\bappendix\b[\s\S]*/i,
-  ];
   let clean = text;
-  for (const pattern of cutoffPatterns) {
-    const match = clean.search(pattern);
-    if (match !== -1) clean = clean.slice(0, match);
+  // Cut at the LAST mention, and only in the second half: essays also use
+  // "references" as an ordinary word.
+  for (const word of ["references", "bibliography", "works cited", "appendix"]) {
+    const at = clean.toLowerCase().lastIndexOf(word);
+    if (at > clean.length / 2) clean = clean.slice(0, at);
   }
   return clean;
 }
@@ -70,17 +66,13 @@ export async function analyzeTextForAI(text: string): Promise<AnalysisResult> {
   const excluded = allSentences.length - analyzable.length;
   const wordCount = text.split(/\s+/).filter(Boolean).length;
 
-  console.log(
-    `Total: ${allSentences.length}, Analyzable: ${analyzable.length}, Excluded: ${excluded}`,
-  );
-
   // Truncate to ~6000 words to stay within token limits
   const words = cleanText.split(/\s+/);
   const truncated = words.slice(0, 6000).join(" ");
 
   const message = await anthropic.messages.create({
     model: "claude-sonnet-4-6",
-    max_tokens: 4000,
+    max_tokens: 8000,
     messages: [
       {
         role: "user",
@@ -157,16 +149,33 @@ ${truncated}`,
   if (content.type !== "text") throw new Error("Unexpected response type");
 
   const raw = content.text.trim();
-  console.log("Claude response preview:", raw.slice(0, 300));
+  if (message.stop_reason === "max_tokens") throw new Error("Report cut off");
 
   const match = raw.match(/\{[\s\S]*\}/);
   if (!match) throw new Error("No JSON object found in response");
 
   const parsed = JSON.parse(match[0]);
+  const percent = (n: unknown) =>
+    Math.round(Math.min(100, Math.max(0, Number(n) || 0)));
+  const flagged: SentenceResult[] = (
+    Array.isArray(parsed.sentences) ? parsed.sentences : []
+  )
+    .filter((s: SentenceResult) => typeof s?.text === "string")
+    .map((s: SentenceResult) => {
+      const p = percent(s.ai_probability);
+      return {
+        text: s.text,
+        ai_probability: p,
+        classification: p >= 70 ? "ai" : p >= 40 ? "possible_ai" : "human",
+      };
+    });
+  if (!Number.isFinite(Number(parsed.ai_percentage))) {
+    throw new Error("Report has no score");
+  }
 
   // Fill in any sentences not flagged by Claude as human
   const flaggedTexts = new Set(
-    parsed.sentences.map((s: SentenceResult) => s.text),
+    flagged.map((s) => s.text),
   );
   const humanSentences: SentenceResult[] = analyzable
     .filter((s) => !flaggedTexts.has(s))
@@ -176,12 +185,12 @@ ${truncated}`,
       classification: "human" as const,
     }));
 
-  const allResults: SentenceResult[] = [...parsed.sentences, ...humanSentences];
+  const allResults: SentenceResult[] = [...flagged, ...humanSentences];
 
   return {
-    ai_percentage: parsed.ai_percentage ?? 0,
-    possible_ai_percentage: parsed.possible_ai_percentage ?? 0,
-    human_percentage: parsed.human_percentage ?? 100,
+    ai_percentage: percent(parsed.ai_percentage),
+    possible_ai_percentage: percent(parsed.possible_ai_percentage),
+    human_percentage: percent(parsed.human_percentage),
     confidence_level: parsed.confidence_level ?? "Medium",
     classification_label: parsed.classification_label ?? "Unknown",
     false_positive_risk: parsed.false_positive_risk ?? "Unknown",

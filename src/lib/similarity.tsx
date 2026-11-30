@@ -26,7 +26,7 @@ export async function analyzeTextForSimilarity(
 
   const message = await anthropic.messages.create({
     model: "claude-sonnet-4-6",
-    max_tokens: 4000,
+    max_tokens: 8000,
     messages: [
       {
         role: "user",
@@ -78,17 +78,35 @@ ${truncated}`,
   if (content.type !== "text") throw new Error("Unexpected response type");
 
   const raw = content.text.trim();
-  console.log("Similarity response preview:", raw.slice(0, 200));
+  if (message.stop_reason === "max_tokens") throw new Error("Report cut off");
 
   const match = raw.match(/\{[\s\S]*\}/);
   if (!match) throw new Error("No JSON found in similarity response");
 
   const parsed = JSON.parse(match[0]);
+  const percent = (n: unknown) =>
+    Math.round(Math.min(100, Math.max(0, Number(n) || 0)));
+  if (!Number.isFinite(Number(parsed.similarity_percentage))) {
+    throw new Error("Similarity report has no score");
+  }
+  const similarity = percent(parsed.similarity_percentage);
+  const matches: SimilarityMatch[] = (
+    Array.isArray(parsed.matches) ? parsed.matches : []
+  )
+    .filter((m: SimilarityMatch) => typeof m?.text === "string")
+    .map((m: SimilarityMatch) => ({
+      text: m.text,
+      likely_source: String(m.likely_source ?? "Unknown"),
+      similarity_type: ["exact", "paraphrased"].includes(m.similarity_type)
+        ? m.similarity_type
+        : "common_knowledge",
+      confidence: percent(m.confidence),
+    }));
 
   return {
-    similarity_percentage: parsed.similarity_percentage ?? 0,
-    unique_percentage: parsed.unique_percentage ?? 100,
+    similarity_percentage: similarity,
+    unique_percentage: 100 - similarity,
     summary: parsed.summary ?? "",
-    matches: parsed.matches ?? [],
+    matches,
   };
 }

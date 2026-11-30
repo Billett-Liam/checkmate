@@ -1,0 +1,483 @@
+{
+  "schemaVersion": 2,
+  "generatedAt": "2026-11-30T18:38:06Z",
+  "title": "Design System: Checkmate",
+  "extensions": {
+    "colorMeta": {
+      "blue": {
+        "role": "primary",
+        "displayName": "Biro Blue",
+        "canonical": "#1d3fbb",
+        "tonalRamp": [
+          "oklch(15% 0.099 265.9)",
+          "oklch(26% 0.148 265.9)",
+          "oklch(38% 0.198 265.9)",
+          "oklch(49% 0.198 265.9)",
+          "oklch(61% 0.198 265.9)",
+          "oklch(72% 0.168 265.9)",
+          "oklch(84% 0.109 265.9)",
+          "oklch(95% 0.040 265.9)"
+        ]
+      },
+      "blue-dark": {
+        "role": "primary",
+        "displayName": "Pressed Biro",
+        "canonical": "#152f8f",
+        "tonalRamp": [
+          "oklch(15% 0.080 266.1)",
+          "oklch(26% 0.121 266.1)",
+          "oklch(38% 0.161 266.1)",
+          "oklch(49% 0.161 266.1)",
+          "oklch(61% 0.161 266.1)",
+          "oklch(72% 0.137 266.1)",
+          "oklch(84% 0.089 266.1)",
+          "oklch(95% 0.032 266.1)"
+        ]
+      },
+      "blue-wash": {
+        "role": "primary",
+        "displayName": "Biro Wash",
+        "canonical": "#e6ebfb",
+        "tonalRamp": [
+          "oklch(15% 0.011 272.1)",
+          "oklch(26% 0.017 272.1)",
+          "oklch(38% 0.022 272.1)",
+          "oklch(49% 0.022 272.1)",
+          "oklch(61% 0.022 272.1)",
+          "oklch(72% 0.019 272.1)",
+          "oklch(84% 0.012 272.1)",
+          "oklch(95% 0.004 272.1)"
+        ]
+      },
+      "yellow": {
+        "role": "secondary",
+        "displayName": "Highlighter Yellow",
+        "canonical": "#ffe83d",
+        "tonalRamp": [
+          "oklch(15% 0.088 101.2)",
+          "oklch(26% 0.133 101.2)",
+          "oklch(38% 0.177 101.2)",
+          "oklch(49% 0.177 101.2)",
+          "oklch(61% 0.177 101.2)",
+          "oklch(72% 0.150 101.2)",
+          "oklch(84% 0.097 101.2)",
+          "oklch(95% 0.035 101.2)"
+        ]
+      },
+      "pink": {
+        "role": "tertiary",
+        "displayName": "Highlighter Pink",
+        "canonical": "#ffb0d0",
+        "tonalRamp": [
+          "oklch(15% 0.050 353.5)",
+          "oklch(26% 0.075 353.5)",
+          "oklch(38% 0.100 353.5)",
+          "oklch(49% 0.100 353.5)",
+          "oklch(61% 0.100 353.5)",
+          "oklch(72% 0.085 353.5)",
+          "oklch(84% 0.055 353.5)",
+          "oklch(95% 0.020 353.5)"
+        ]
+      },
+      "red": {
+        "role": "status",
+        "displayName": "Correction Red",
+        "canonical": "#b3152b",
+        "tonalRamp": [
+          "oklch(15% 0.094 22.1)",
+          "oklch(26% 0.141 22.1)",
+          "oklch(38% 0.187 22.1)",
+          "oklch(49% 0.187 22.1)",
+          "oklch(61% 0.187 22.1)",
+          "oklch(72% 0.159 22.1)",
+          "oklch(84% 0.103 22.1)",
+          "oklch(95% 0.037 22.1)"
+        ]
+      },
+      "red-wash": {
+        "role": "status",
+        "displayName": "Red Wash",
+        "canonical": "#ffe9ec",
+        "tonalRamp": [
+          "oklch(15% 0.012 8.2)",
+          "oklch(26% 0.018 8.2)",
+          "oklch(38% 0.024 8.2)",
+          "oklch(49% 0.024 8.2)",
+          "oklch(61% 0.024 8.2)",
+          "oklch(72% 0.021 8.2)",
+          "oklch(84% 0.013 8.2)",
+          "oklch(95% 0.005 8.2)"
+        ]
+      },
+      "green": {
+        "role": "status",
+        "displayName": "Passed Green",
+        "canonical": "#17663c",
+        "tonalRamp": [
+          "oklch(15% 0.051 154.9)",
+          "oklch(26% 0.076 154.9)",
+          "oklch(38% 0.101 154.9)",
+          "oklch(49% 0.101 154.9)",
+          "oklch(61% 0.101 154.9)",
+          "oklch(72% 0.086 154.9)",
+          "oklch(84% 0.056 154.9)",
+          "oklch(95% 0.020 154.9)"
+        ]
+      },
+      "green-wash": {
+        "role": "status",
+        "displayName": "Green Wash",
+        "canonical": "#e2f5e9",
+        "tonalRamp": [
+          "oklch(15% 0.013 158.2)",
+          "oklch(26% 0.019 158.2)",
+          "oklch(38% 0.026 158.2)",
+          "oklch(49% 0.026 158.2)",
+          "oklch(61% 0.026 158.2)",
+          "oklch(72% 0.022 158.2)",
+          "oklch(84% 0.014 158.2)",
+          "oklch(95% 0.005 158.2)"
+        ]
+      },
+      "ink": {
+        "role": "neutral",
+        "displayName": "Blue-black Ink",
+        "canonical": "#14203b",
+        "tonalRamp": [
+          "oklch(15% 0.027 264.7)",
+          "oklch(26% 0.041 264.7)",
+          "oklch(38% 0.054 264.7)",
+          "oklch(49% 0.054 264.7)",
+          "oklch(61% 0.054 264.7)",
+          "oklch(72% 0.046 264.7)",
+          "oklch(84% 0.030 264.7)",
+          "oklch(95% 0.011 264.7)"
+        ]
+      },
+      "ink-soft": {
+        "role": "neutral",
+        "displayName": "Faded Ink",
+        "canonical": "#4a5670",
+        "tonalRamp": [
+          "oklch(15% 0.023 265.4)",
+          "oklch(26% 0.034 265.4)",
+          "oklch(38% 0.045 265.4)",
+          "oklch(49% 0.045 265.4)",
+          "oklch(61% 0.045 265.4)",
+          "oklch(72% 0.039 265.4)",
+          "oklch(84% 0.025 265.4)",
+          "oklch(95% 0.009 265.4)"
+        ]
+      },
+      "page": {
+        "role": "neutral",
+        "displayName": "Page White",
+        "canonical": "#ffffff",
+        "tonalRamp": [
+          "oklch(15% 0.000 89.9)",
+          "oklch(26% 0.000 89.9)",
+          "oklch(38% 0.000 89.9)",
+          "oklch(49% 0.000 89.9)",
+          "oklch(61% 0.000 89.9)",
+          "oklch(72% 0.000 89.9)",
+          "oklch(84% 0.000 89.9)",
+          "oklch(95% 0.000 89.9)"
+        ]
+      },
+      "desk": {
+        "role": "neutral",
+        "displayName": "Desk Grey",
+        "canonical": "#eef2f6",
+        "tonalRamp": [
+          "oklch(15% 0.003 247.9)",
+          "oklch(26% 0.005 247.9)",
+          "oklch(38% 0.007 247.9)",
+          "oklch(49% 0.007 247.9)",
+          "oklch(61% 0.007 247.9)",
+          "oklch(72% 0.006 247.9)",
+          "oklch(84% 0.004 247.9)",
+          "oklch(95% 0.001 247.9)"
+        ]
+      },
+      "rule": {
+        "role": "neutral",
+        "displayName": "Ruled Grey",
+        "canonical": "#cfd7e2",
+        "tonalRamp": [
+          "oklch(15% 0.009 256.3)",
+          "oklch(26% 0.013 256.3)",
+          "oklch(38% 0.017 256.3)",
+          "oklch(49% 0.017 256.3)",
+          "oklch(61% 0.017 256.3)",
+          "oklch(72% 0.015 256.3)",
+          "oklch(84% 0.010 256.3)",
+          "oklch(95% 0.003 256.3)"
+        ]
+      },
+      "field-border": {
+        "role": "neutral",
+        "displayName": "Field Grey",
+        "canonical": "#77839a",
+        "tonalRamp": [
+          "oklch(15% 0.019 263.4)",
+          "oklch(26% 0.028 263.4)",
+          "oklch(38% 0.038 263.4)",
+          "oklch(49% 0.038 263.4)",
+          "oklch(61% 0.038 263.4)",
+          "oklch(72% 0.032 263.4)",
+          "oklch(84% 0.021 263.4)",
+          "oklch(95% 0.008 263.4)"
+        ]
+      }
+    },
+    "typographyMeta": {
+      "display": {
+        "displayName": "Display",
+        "purpose": "The landing headline, held to 13ch."
+      },
+      "headline": {
+        "displayName": "Headline",
+        "purpose": "Landing section headings, held to 18ch."
+      },
+      "score": {
+        "displayName": "Score",
+        "purpose": "The one overall percentage in a report or the landing's sample summary, with tabular figures."
+      },
+      "page-title": {
+        "displayName": "Page title",
+        "purpose": "App and account-entry page headings. Empty-state and dialog headings drop to 22–24px."
+      },
+      "title": {
+        "displayName": "Title",
+        "purpose": "Panel and report subheadings, and landing fact terms. Plan names are 22px."
+      },
+      "lede": {
+        "displayName": "Lede",
+        "purpose": "Introductory copy, held to 60ch. Hero copy is 19px, rising to 22px from 820px, held to 46ch."
+      },
+      "sentence": {
+        "displayName": "Sentence",
+        "purpose": "Marked report sentences. The landing hero sample is 16px at 1.6 below 820px and 20px at 1.7 above it; quotes on annotated pages run 19–27px."
+      },
+      "body": {
+        "displayName": "Body",
+        "purpose": "Everything else. Answers, facts and report summaries hold to 65ch."
+      },
+      "button": {
+        "displayName": "Button",
+        "purpose": "Button labels, in sentence case. Field labels share the 600 weight."
+      },
+      "hint": {
+        "displayName": "Hint",
+        "purpose": "Help text and field hints. Keys, notes and source lines are 15px; table headings are 14px at 600."
+      }
+    },
+    "shadows": [
+      {
+        "name": "current-page",
+        "value": "inset 0 -3px 0 var(--blue)",
+        "purpose": "Current navigation underline; not elevation."
+      }
+    ],
+    "motion": [
+      {
+        "name": "ease",
+        "value": "cubic-bezier(0.16, 1, 0.3, 1)",
+        "purpose": "Mark sweep and FAQ chevron."
+      },
+      {
+        "name": "control",
+        "value": "0.15s",
+        "purpose": "Button background, text and border colour."
+      },
+      {
+        "name": "chevron",
+        "value": "0.2s var(--ease)",
+        "purpose": "FAQ chevron rotation."
+      },
+      {
+        "name": "sweep",
+        "value": "0.9s var(--ease) both; delay calc(var(--i) * 0.22s + 0.2s)",
+        "purpose": "Landing sample marks, once, only without a reduced-motion preference."
+      }
+    ],
+    "breakpoints": [
+      {
+        "name": "head-minimum",
+        "value": "max-width: 350px"
+      },
+      {
+        "name": "head-compact",
+        "value": "max-width: 480px"
+      },
+      {
+        "name": "marketing-narrow",
+        "value": "max-width: 819px"
+      },
+      {
+        "name": "app-nav-and-table",
+        "value": "min-width: 720px"
+      },
+      {
+        "name": "marketing-wide",
+        "value": "min-width: 820px"
+      },
+      {
+        "name": "report-and-table-wide",
+        "value": "min-width: 900px"
+      },
+      {
+        "name": "plans-split",
+        "value": "container min-width: 520px"
+      },
+      {
+        "name": "plans-three-up",
+        "value": "container min-width: 780px"
+      }
+    ]
+  },
+  "components": [
+    {
+      "name": "Primary Button",
+      "kind": "button",
+      "refersTo": "button-primary",
+      "description": "The main action.",
+      "html": "<button class=\"ds-btn-primary\">Check a document free</button>",
+      "css": ".ds-btn-primary { display: inline-flex; align-items: center; justify-content: center; min-height: 44px; padding: 10px 20px; border: 1.5px solid transparent; border-radius: var(--radius); font: 600 16px/1.2 var(--font-schibsted), system-ui, sans-serif; cursor: pointer; transition: background-color 0.15s, color 0.15s, border-color 0.15s; background: var(--blue); color: #fff; } .ds-btn-primary:hover { background: var(--blue-dark); } .ds-btn-primary:focus-visible { outline: 3px solid var(--blue); outline-offset: 2px; } .ds-btn-primary:disabled { background: var(--desk); color: var(--ink-soft); border-color: var(--rule); cursor: not-allowed; }"
+    },
+    {
+      "name": "Secondary Button",
+      "kind": "button",
+      "refersTo": "button-secondary",
+      "description": "Alternative or quiet action.",
+      "html": "<button class=\"ds-btn-secondary\">Back to documents</button>",
+      "css": ".ds-btn-secondary { display: inline-flex; align-items: center; justify-content: center; min-height: 44px; padding: 10px 20px; border: 1.5px solid transparent; border-radius: var(--radius); font: 600 16px/1.2 var(--font-schibsted), system-ui, sans-serif; cursor: pointer; transition: background-color 0.15s, color 0.15s, border-color 0.15s; background: transparent; color: var(--ink); border-color: var(--field-border); } .ds-btn-secondary:hover { background: var(--blue-wash); border-color: var(--blue); } .ds-btn-secondary:focus-visible { outline: 3px solid var(--blue); outline-offset: 2px; } .ds-btn-secondary:disabled { background: var(--desk); color: var(--ink-soft); border-color: var(--rule); cursor: not-allowed; }"
+    },
+    {
+      "name": "Danger Button",
+      "kind": "button",
+      "refersTo": "button-danger",
+      "description": "Destructive action, or recovery inside an error notice.",
+      "html": "<button class=\"ds-btn-danger\">Delete permanently</button>",
+      "css": ".ds-btn-danger { display: inline-flex; align-items: center; justify-content: center; min-height: 44px; padding: 10px 20px; border: 1.5px solid transparent; border-radius: var(--radius); font: 600 16px/1.2 var(--font-schibsted), system-ui, sans-serif; cursor: pointer; transition: background-color 0.15s, color 0.15s, border-color 0.15s; background: transparent; color: var(--red); border-color: var(--red); } .ds-btn-danger:hover { background: var(--red-wash); } .ds-btn-danger:focus-visible { outline: 3px solid var(--blue); outline-offset: 2px; } .ds-btn-danger:disabled { background: var(--desk); color: var(--ink-soft); border-color: var(--rule); cursor: not-allowed; }"
+    },
+    {
+      "name": "Text Field",
+      "kind": "input",
+      "refersTo": "input",
+      "description": "Labelled input.",
+      "html": "<div class=\"ds-field\"><label for=\"ds-email\">Email</label><input id=\"ds-email\" class=\"ds-input\" type=\"email\"></div>",
+      "css": ".ds-field { display: grid; gap: 6px; font-family: var(--font-schibsted), system-ui, sans-serif; color: var(--ink); } .ds-field label { font-weight: 600; } .ds-input { box-sizing: border-box; width: 100%; min-height: 44px; padding: 10px 12px; font: inherit; color: inherit; background: var(--page); border: 1.5px solid var(--field-border); border-radius: var(--radius); } .ds-input:focus-visible { outline: 3px solid var(--blue); outline-offset: 0; border-color: var(--blue); } .ds-input:disabled { background: var(--desk); color: var(--ink-soft); }"
+    },
+    {
+      "name": "App Navigation",
+      "kind": "nav",
+      "description": "Signed-in navigation with the current page underlined.",
+      "html": "<nav class=\"ds-nav\" aria-label=\"Main\"><a href=\"#\" aria-current=\"page\">Documents</a><a href=\"#\">Plans</a><a href=\"#\">Account</a></nav>",
+      "css": ".ds-nav { display: flex; flex-wrap: wrap; gap: 0 4px; background: var(--page); font-family: var(--font-schibsted), system-ui, sans-serif; color: var(--ink); } .ds-nav a { display: inline-flex; align-items: center; min-height: 44px; padding-inline: 10px; color: var(--ink); text-decoration: none; } .ds-nav a:hover { text-decoration: underline; text-underline-offset: 4px; } .ds-nav a:focus-visible { outline: 3px solid var(--blue); outline-offset: 2px; } .ds-nav a[aria-current] { font-weight: 700; box-shadow: inset 0 -3px 0 var(--blue); }"
+    },
+    {
+      "name": "Report Tabs",
+      "kind": "nav",
+      "refersTo": "tab-selected",
+      "description": "Switches between the AI and similarity reports.",
+      "html": "<div class=\"ds-tabs\" role=\"tablist\" aria-label=\"Report\"><button role=\"tab\" aria-selected=\"true\">AI report</button><button role=\"tab\" aria-selected=\"false\">Similarity report</button></div>",
+      "css": ".ds-tabs { display: flex; flex-wrap: wrap; gap: 4px; border-bottom: 2px solid var(--ink); } .ds-tabs button { min-height: 44px; padding: 8px 16px; font: 16px/1.55 var(--font-schibsted), system-ui, sans-serif; color: var(--ink); background: none; border: 0; border-radius: 0; cursor: pointer; } .ds-tabs button:hover { background: var(--desk); } .ds-tabs button:focus-visible { outline: 3px solid var(--blue); outline-offset: 2px; } .ds-tabs button[aria-selected=\"true\"] { background: var(--ink); color: #fff; font-weight: 600; }"
+    },
+    {
+      "name": "Plan Sheet",
+      "kind": "card",
+      "description": "One plan cell in its chosen state; the live grid holds three, divided by rules.",
+      "html": "<div class=\"ds-plan\" data-chosen><h3>Pro</h3><p>£8 <small>/month</small></p><div class=\"ds-chosen\">The plan you chose</div><button>Upgrade to Pro</button></div>",
+      "css": ".ds-plan { display: grid; gap: 20px; padding: 28px 20px; background: var(--page); border: 1px solid var(--rule); font-family: var(--font-schibsted), system-ui, sans-serif; color: var(--ink); } .ds-plan[data-chosen] { background: var(--blue-wash); } .ds-plan h3 { margin: 0; font-size: 22px; line-height: 1.15; } .ds-plan p { margin: 0; font-size: 40px; font-weight: 800; line-height: 1; } .ds-plan small { font-size: 16px; font-weight: 400; } .ds-plan button { display: inline-flex; align-items: center; justify-content: center; min-height: 44px; padding: 10px 20px; border: 1.5px solid transparent; border-radius: var(--radius); font: 600 16px/1.2 var(--font-schibsted), system-ui, sans-serif; cursor: pointer; transition: background-color 0.15s, color 0.15s, border-color 0.15s; width: 100%; background: var(--blue); color: #fff; } .ds-plan button:hover { background: var(--blue-dark); } .ds-plan button:focus-visible { outline: 3px solid var(--blue); outline-offset: 2px; } .ds-plan button:disabled { background: var(--desk); color: var(--ink-soft); border-color: var(--rule); cursor: not-allowed; }"
+    },
+    {
+      "name": "Marked Sentence List",
+      "kind": "custom",
+      "refersTo": "mark-likely",
+      "description": "Signature: margin percentage and highlighter mark.",
+      "html": "<ol class=\"ds-sentences\"><li><span class=\"ds-pct\">91%</span><span><span class=\"ds-mark ds-ai\">Furthermore, it is important to note that social media has fundamentally transformed the way in which individuals communicate.</span></span></li><li><span class=\"ds-pct\">56%</span><span><span class=\"ds-mark ds-possible\">These platforms offer both significant opportunities and considerable challenges for modern society.</span></span></li></ol>",
+      "css": ".ds-sentences { list-style: none; margin: 0; padding: 0; display: grid; gap: 18px; background: var(--page); font-family: var(--font-schibsted), system-ui, sans-serif; color: var(--ink); } .ds-sentences li { display: grid; grid-template-columns: 52px minmax(0, 1fr); gap: 12px; font-size: 17px; line-height: 1.7; } .ds-pct { font-weight: 700; font-variant-numeric: tabular-nums; } .ds-mark { padding: 0.08em 0.12em; box-decoration-break: clone; -webkit-box-decoration-break: clone; } .ds-ai { background: var(--pink); } .ds-possible { background: var(--yellow); }"
+    },
+    {
+      "name": "Annotated Page",
+      "kind": "custom",
+      "description": "Sample sheet with blue margin notes beside their subject.",
+      "html": "<figure class=\"ds-page\"><figcaption>Sample report summary (invented essay)</figcaption><div class=\"ds-row\"><p class=\"ds-note\"><strong>AI score.</strong> How much of the document reads as AI-written.</p><p class=\"ds-score\">38%</p></div><div class=\"ds-row\"><p class=\"ds-note\"><strong>Sentence highlights.</strong> Each marked sentence has its own AI probability.</p><blockquote><span class=\"ds-hl\">These platforms offer both significant opportunities and considerable challenges for modern society.</span></blockquote></div></figure>",
+      "css": ".ds-page { margin: 0; border: 2px solid var(--ink); padding: 20px; background: var(--page); line-height: 1.55; font-family: var(--font-schibsted), system-ui, sans-serif; color: var(--ink); } .ds-page figcaption { font-weight: 700; padding-bottom: 16px; border-bottom: 1px solid var(--rule); } .ds-row { display: grid; gap: 10px; padding-block: 24px; } .ds-row + .ds-row { border-top: 1px solid var(--rule); } .ds-row p, .ds-row blockquote { margin: 0; } .ds-note { color: var(--blue); font-size: 15px; } .ds-score { font-size: 64px; font-weight: 800; line-height: 1; letter-spacing: -0.03em; font-variant-numeric: tabular-nums; } .ds-row blockquote { font-size: clamp(19px, 2.3vw, 27px); line-height: 1.6; } .ds-hl { background: var(--yellow); padding: 0.08em 0.12em; box-decoration-break: clone; -webkit-box-decoration-break: clone; } @media (min-width: 820px) { .ds-page { padding: 32px 48px; } .ds-row { grid-template-columns: 200px minmax(0, 1fr); gap: 40px; padding-block: 32px; } }"
+    },
+    {
+      "name": "Wordmark",
+      "kind": "custom",
+      "description": "Highlighter swipe behind the second syllable.",
+      "html": "<a class=\"ds-brand\" href=\"#\" aria-label=\"Checkmate home\">Check<span>mate</span></a>",
+      "css": ".ds-brand { display: inline-flex; align-items: center; min-height: 44px; color: var(--ink); font: 800 19px/1.55 var(--font-schibsted), system-ui, sans-serif; text-decoration: none; } .ds-brand span { background: var(--yellow); padding-block: 1px; } .ds-brand:focus-visible { outline: 3px solid var(--blue); outline-offset: 2px; }"
+    }
+  ],
+  "narrative": {
+    "northStar": "The Highlighted Draft",
+    "overview": "Checkmate looks like a student's printed draft after a pass with two highlighters and a biro. Text is blue-black on white. Pink and yellow sit behind the words at risk, percentages stand in the margin, and blue ink is for what you can do and for written notes. The marks come from the product itself: the same two colours carry the same two findings on the landing page and in a paid report.\n\nThere are two levels of volume. Marketing and account entry use whole fields of highlighter colour with very large, tight, heavy type. The signed-in app is quiet white paper ruled with ink, where the score and the marked sentences are the loudest things on screen. One typeface, square pages and flat surfaces hold the two together.\n\nThe only decorative motion is the pen: the marks on the landing sample sweep in once. Everything else moves only to answer an action.",
+    "keyCharacteristics": [
+      "Highlighter marks behind sentences, with each percentage in a margin column.",
+      "Whole fields of yellow or pink on public and entry pages; white paper in the app.",
+      "One family, Schibsted Grotesk, with weight and scale doing the work.",
+      "Square pages and panels; only controls, notices and dialogs have a slight corner.",
+      "Structure drawn with ink and grey rules, with no drop shadows."
+    ],
+    "rules": [
+      {
+        "name": "The Two Highlighters Rule",
+        "body": "Behind text in a report, pink is the stronger finding and yellow the weaker: likely and possible for AI, direct copy and paraphrase for similarity. Unmarked is human in the AI sample and common phrasing in similarity. Each view explains its colours in a key. Never swap them or add a third mark colour.",
+        "section": "colors"
+      },
+      {
+        "name": "The Biro Acts Rule",
+        "body": "Filled blue is the primary action. Blue text is a link or a margin note.",
+        "section": "colors"
+      },
+      {
+        "name": "The Ink On Highlighter Rule",
+        "body": "Text on yellow or pink is ink; hint text in the yellow hero becomes ink too.",
+        "section": "colors"
+      },
+      {
+        "name": "The One Family Rule",
+        "body": "Hierarchy comes from size, weight and tracking in Schibsted Grotesk. Do not add a second face.",
+        "section": "typography"
+      },
+      {
+        "name": "The Aligned Figures Rule",
+        "body": "Scores, margin percentages and summary figures use tabular numerals; table figures do from 720px.",
+        "section": "typography"
+      },
+      {
+        "name": "The Flat Paper Rule",
+        "body": "Separate surfaces with a field, a rule or an overlap. Do not lift them with a shadow.",
+        "section": "elevation"
+      },
+      {
+        "name": "The Square Page Rule",
+        "body": "Anything that stands for paper has square corners. Only things you operate, notices and dialogs take the 4px corner.",
+        "section": "shapes"
+      }
+    ],
+    "dos": [
+      "Do put marks behind the exact words at risk and pair each with its percentage.",
+      "Do explain the mark colours in words wherever the AI report, similarity report or hero sample uses them.",
+      "Do keep text on highlighter colours in ink.",
+      "Do use a 2px ink rule to open a group and a 1px grey rule inside it.",
+      "Do keep buttons, inputs, tabs and navigation targets at least 44px tall.",
+      "Do state a chosen or current plan in words, never by tint alone.",
+      "Do label sample reports and revisions as invented.",
+      "Do keep smooth scrolling and the mark sweep behind the reduced-motion preference."
+    ],
+    "donts": [
+      "Don't use drop shadows, decorative gradients or pills.",
+      "Don't give pages, plan sheets, panels or tabs rounded corners.",
+      "Don't use pink or yellow behind report text for anything but a finding.",
+      "Don't replace the marked draft with a dark gradient hero and icon cards.",
+      "Don't add a second typeface.",
+      "Don't put yellow or pink fields behind signed-in pages; the app stays on white paper."
+    ]
+  }
+}

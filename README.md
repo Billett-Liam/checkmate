@@ -1,36 +1,20 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# Checkmate
 
-## Getting Started
+Checks a student's PDF before submission: an AI-writing estimate with sentence highlights, plus a similarity estimate. Next.js, Supabase, Stripe and Claude.
 
-First, run the development server:
+## Run it
 
-```bash
-npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
-```
+1. Copy `env.example` to `.env.local` and fill it in.
+2. Run both files in `supabase/migrations`, in order, in the Supabase SQL editor.
+3. `npm install && npm run dev`
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+## Before deploying
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+Do these in order.
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
-
-## Learn More
-
-To learn more about Next.js, take a look at the following resources:
-
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
-
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
-
-## Deploy on Vercel
-
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
-
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+1. **Database:** run both migrations, in order, just before deploying the matching code. It makes uploads private and stops users editing their own plan or credits. The webhook needs its `grant_credit` function: until it exists, credit purchases wait while Stripe retries.
+2. **Review Supabase policies:** row level security must be on for `profiles` and `submissions`, with users limited to their own rows. Remove any older storage policy that lets people read other users' files.
+3. **Auth redirect:** add `https://YOUR-DOMAIN/reset-password` and `https://YOUR-DOMAIN/login**` to Supabase's allowed redirect URLs.
+4. **Stripe webhook:** point it at `/api/stripe/webhook` with `checkout.session.completed`, `checkout.session.async_payment_succeeded`, `customer.subscription.updated` and `customer.subscription.deleted`.
+5. **Discount codes:** create them in the Stripe dashboard, limited to the credit product. Test and live mode are separate, so a code made in one does not exist in the other.
+6. **Privacy and terms:** fill in `src/lib/legal.ts`. Until every value is set, both pages are labelled drafts and hidden from search engines. Have someone qualified check them.

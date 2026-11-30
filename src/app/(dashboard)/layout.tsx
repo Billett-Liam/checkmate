@@ -1,19 +1,13 @@
-import Sidebar from "@/components/layout/Sidebar";
+import SiteFooter from "@/components/SiteFooter";
+import AppBar from "@/components/layout/Sidebar";
 
-export default function DashboardLayout({
-  children,
-}: {
-  children: React.ReactNode;
-}) {
+export default function DashboardLayout({ children }: { children: React.ReactNode }) {
   return (
-    <div style={{ display: "flex", minHeight: "100vh", background: "#0a0a0f" }}>
-      <Sidebar />
-      <main
-        className="dashboard-main"
-        style={{ flex: 1, marginLeft: 240, padding: "32px 40px" }}
-      >
-        {children}
-      </main>
+    <div className="app">
+      <a className="skip" href="#main">Skip to content</a>
+      <AppBar />
+      <main className="app-main" id="main">{children}</main>
+      <SiteFooter />
     </div>
   );
 }
