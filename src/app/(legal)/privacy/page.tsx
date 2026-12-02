@@ -32,7 +32,7 @@ export default function PrivacyPage() {
       <p>The PDF and its file name, when you uploaded it, the scan&apos;s status and cost, your scores, and the report. Basis: our contract with you, because we can&apos;t check a document without it.</p>
       <p>Essays can contain sensitive details, or details about other people. Please remove anything the check doesn&apos;t need, such as names, student numbers, health information or interview participants&apos; details, before you upload.</p>
       <h3>Payments and usage</h3>
-      <p>Your plan, credits and daily scan count, and the Stripe customer, subscription and checkout references linked to your account. Stripe takes your payment. We don&apos;t receive your full card number. Basis: our contract with you, and our legal duty to keep financial records.</p>
+      <p>Your plan and credits (older accounts also hold the daily scan count from before free scans changed), and the Stripe customer, subscription and checkout references linked to your account. Stripe takes your payment. We don&apos;t receive your full card number. Basis: our contract with you, and our legal duty to keep financial records.</p>
       <h3>Security and fixing faults</h3>
       <p>Error logs, which can include technical references to an account or payment, and the connection records our providers keep, such as IP addresses. Our code doesn&apos;t write your document&apos;s text to our logs. Administrator access is used to run the service and deal with problems. Basis: our legitimate interest in keeping Checkmate secure and working.</p>
 
