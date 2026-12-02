@@ -30,7 +30,7 @@ export default function SignupPage() {
         password,
         options: {
           data: { full_name: fullName.trim() },
-          emailRedirectTo: `${window.location.origin}/login${window.location.search}`,
+          emailRedirectTo: `${window.location.origin}/auth/confirm?next=${encodeURIComponent(afterAuth(window.location.search))}`,
         },
       });
       if (error) setError(error.message);

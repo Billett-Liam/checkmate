@@ -33,6 +33,11 @@ export default function LoginPage() {
   return (
     <>
       <h1>Sign in</h1>
+      {search.includes("confirm=failed") && (
+        <p role="alert" className="notice notice-error">
+          That confirmation link didn&apos;t work. It may have expired or already been used. Try signing in; if your email still isn&apos;t confirmed, sign up again to get a new link.
+        </p>
+      )}
       <form className="stack" onSubmit={submit}>
         <Field label="Email" type="email" autoComplete="email" required value={email} onChange={(e) => setEmail(e.target.value)} />
         <Field label="Password" type="password" autoComplete="current-password" required value={password} onChange={(e) => setPassword(e.target.value)} />
