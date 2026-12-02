@@ -61,7 +61,7 @@ export async function POST(request: NextRequest) {
   if (!charge) return fail("Document not found.", "NOT_FOUND", 404);
   if (charge === "limit") {
     return fail(
-      "You've used today's free scan. Buy a credit or upgrade to Pro to scan now.",
+      "You're out of scans. Buy a credit or upgrade to Pro to scan now.",
       "LIMIT_REACHED",
       403,
     );
