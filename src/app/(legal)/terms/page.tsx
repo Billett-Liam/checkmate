@@ -38,11 +38,11 @@ export default function TermsPage() {
 
       <h2>Plans and prices</h2>
       <ul>
-        <li><strong>Free:</strong> 1 scan a day. The day resets at midnight UTC.</li>
+        <li><strong>Free:</strong> one free credit when you create an account, for one scan. One per account.</li>
         <li><strong>Pro:</strong> {price("pro")} a month, renewing every month until you cancel. Unlimited scans, with no minimum term beyond the month you&apos;ve paid for.</li>
-        <li><strong>Credits:</strong> {price("credits")} each, for one scan. They don&apos;t expire, and are used before your free daily scan. Pro scans don&apos;t use them.</li>
+        <li><strong>Credits:</strong> {price("credits")} each, for one scan. They don&apos;t expire. Pro scans don&apos;t use them.</li>
       </ul>
-      <p>Stripe takes payment and shows the total before you pay. A discount code applies only as Stripe shows at checkout. If a scan fails, it isn&apos;t charged. A scan that stops without finishing is returned when you next open your dashboard, at least 10 minutes after it started. A free daily scan is returned only for the day it was used.</p>
+      <p>Stripe takes payment and shows the total before you pay. A discount code applies only as Stripe shows at checkout. If a scan fails, it isn&apos;t charged. A scan that stops without finishing is returned when you next open your dashboard, at least 10 minutes after it started.</p>
       <p>We&apos;ll give you at least 30 days&apos; notice by email before a Pro price rise, so you can cancel first.</p>
 
       <h2 id="cancel">Cancelling and refunds</h2>

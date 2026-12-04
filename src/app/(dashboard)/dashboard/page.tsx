@@ -9,18 +9,13 @@ import type { Submission } from "@/types";
 interface Profile {
   plan: string | null;
   credits: number | null;
-  daily_scans_used: number | null;
-  last_scan_date: string | null;
 }
 
 function allowance(p: Profile): string {
   if (p.plan === "pro") return "Pro: unlimited scans.";
   const credits = p.credits ?? 0;
   if (credits > 0) return `${credits.toLocaleString("en-GB")} credit${credits === 1 ? "" : "s"} left.`;
-  // The stored count belongs to last_scan_date, so it resets by itself each day.
-  const today = new Date().toISOString().slice(0, 10);
-  const used = p.last_scan_date === today ? (p.daily_scans_used ?? 0) : 0;
-  return used >= 1 ? "Today's free scan is used." : "1 free scan left today.";
+  return "No scans left. Buy a credit or upgrade to Pro.";
 }
 
 async function load() {
@@ -33,7 +28,7 @@ async function load() {
       .select("id, user_id, file_name, file_url, status, ai_score, similarity_score, created_at")
       .eq("user_id", user.id)
       .order("created_at", { ascending: false }),
-    supabase.from("profiles").select("plan, credits, daily_scans_used, last_scan_date").eq("id", user.id).single(),
+    supabase.from("profiles").select("plan, credits").eq("id", user.id).single(),
   ]);
   if (docs.error) throw docs.error;
   // A stuck scan is ended and refunded on the server; the next poll shows it.

@@ -190,7 +190,7 @@ export default function PlansPage() {
           <h1>Plans</h1>
           <p>
             Every plan includes an AI report and a similarity report.
-            {known && !isPro && credits === 0 && " You're on Free, with 1 scan a day."}
+            {known && !isPro && credits === 0 && " You're on Free, with no scans left."}
           </p>
         </div>
       </div>
@@ -216,7 +216,7 @@ export default function PlansPage() {
       {known && credits > 0 && !isPro && (
         <p className="notice">
           <strong>{credits.toLocaleString("en-GB")} credit{credits !== 1 ? "s" : ""} remaining.</strong>{" "}
-          Each credit covers one scan, and is used before your free daily scan.
+          Each credit covers one scan.
         </p>
       )}
 
