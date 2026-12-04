@@ -16,15 +16,17 @@ async function load(): Promise<State> {
   const me = await supabase.from("profiles").select("role").eq("id", user.id).single();
   if (me.error) return "error";
   if (me.data.role !== "admin") return "denied";
-  // Only the columns needed: reports contain people's essays.
+  // Users can only read their own submissions, so everyone's comes from an
+  // admin-only function that returns just these columns (reports contain essays).
   const [profiles, docs] = await Promise.all([
     supabase.from("profiles").select("id, email, full_name, role, created_at").order("created_at", { ascending: false }),
-    supabase.from("submissions").select("user_id, status, ai_score"),
+    supabase.rpc("admin_submissions"),
   ]);
   if (profiles.error || docs.error) return "error";
   const counts = new Map<string, number>();
-  for (const d of docs.data) counts.set(d.user_id, (counts.get(d.user_id) ?? 0) + 1);
-  return { docs: docs.data, users: profiles.data.map((p) => ({ ...p, submission_count: counts.get(p.id) ?? 0 })) };
+  const rows = (docs.data ?? []) as Doc[];
+  for (const d of rows) counts.set(d.user_id, (counts.get(d.user_id) ?? 0) + 1);
+  return { docs: rows, users: profiles.data.map((p) => ({ ...p, submission_count: counts.get(p.id) ?? 0 })) };
 }
 
 export default function AdminPage() {
