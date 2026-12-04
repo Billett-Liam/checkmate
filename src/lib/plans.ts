@@ -10,8 +10,8 @@ export const PLANS = [
     name: "Free",
     price: "£0",
     period: "",
-    description: "One full check a day.",
-    features: [{ text: "1 scan a day", included: true }, ...reports],
+    description: "Try one full check before you pay.",
+    features: [{ text: "1 free scan when you sign up", included: true }, ...reports],
   },
   {
     id: "pro",

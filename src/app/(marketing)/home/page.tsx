@@ -84,7 +84,7 @@ export default function HomePage() {
                 independent estimate of your Turnitin AI score.
               </p>
               <Link className="btn btn-primary" href="/signup">Check a document free</Link>
-              <p className="hint">1 free scan a day. No credit card required.</p>
+              <p className="hint">Your first scan is free. No credit card required.</p>
             </div>
             <figure className="draft">
               <figcaption className="draft-head">
