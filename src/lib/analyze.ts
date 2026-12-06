@@ -29,7 +29,12 @@ function stripNonContentSections(text: string): string {
   let clean = text;
   // Cut at the LAST mention, and only in the second half: essays also use
   // "references" as an ordinary word.
-  for (const word of ["references", "bibliography", "works cited", "appendix"]) {
+  for (const word of [
+    "references",
+    "bibliography",
+    "works cited",
+    "appendix",
+  ]) {
     const at = clean.toLowerCase().lastIndexOf(word);
     if (at > clean.length / 2) clean = clean.slice(0, at);
   }
@@ -54,22 +59,8 @@ function isExcludedSentence(s: string): boolean {
   );
 }
 
-export async function analyzeTextForAI(text: string): Promise<AnalysisResult> {
-  const cleanText = stripNonContentSections(text);
-
-  const allSentences = cleanText
-    .split(/(?<=[.!?])\s+/)
-    .map((s) => s.trim())
-    .filter((s) => s.length > 20);
-
-  const analyzable = allSentences.filter((s) => !isExcludedSentence(s));
-  const excluded = allSentences.length - analyzable.length;
-  const wordCount = text.split(/\s+/).filter(Boolean).length;
-
-  // Truncate to ~6000 words to stay within token limits
-  const words = cleanText.split(/\s+/);
-  const truncated = words.slice(0, 6000).join(" ");
-
+// One request to Claude. Throws SyntaxError when the reply is not valid JSON.
+async function requestReport(truncated: string) {
   const message = await anthropic.messages.create({
     model: "claude-sonnet-4-6",
     max_tokens: 8000,
@@ -154,7 +145,37 @@ ${truncated}`,
   const match = raw.match(/\{[\s\S]*\}/);
   if (!match) throw new Error("No JSON object found in response");
 
-  const parsed = JSON.parse(match[0]);
+  return JSON.parse(match[0]);
+}
+
+export async function analyzeTextForAI(text: string): Promise<AnalysisResult> {
+  const cleanText = stripNonContentSections(text);
+
+  const allSentences = cleanText
+    .split(/(?<=[.!?])\s+/)
+    .map((s) => s.trim())
+    .filter((s) => s.length > 20);
+
+  const analyzable = allSentences.filter((s) => !isExcludedSentence(s));
+  const excluded = allSentences.length - analyzable.length;
+  const wordCount = text.split(/\s+/).filter(Boolean).length;
+
+  // Truncate to ~6000 words to stay within token limits
+  const words = cleanText.split(/\s+/);
+  const truncated = words.slice(0, 6000).join(" ");
+
+  // Claude sometimes leaves a quote from the essay unescaped, which breaks the
+  // JSON (about 1 scan in 20). Asking again almost always gives a clean reply.
+  // Structured outputs fixed the crash but scored human essays as AI.
+  let parsed;
+  for (let attempt = 1; ; attempt++) {
+    try {
+      parsed = await requestReport(truncated);
+      break;
+    } catch (error) {
+      if (!(error instanceof SyntaxError) || attempt >= 2) throw error;
+    }
+  }
   const percent = (n: unknown) =>
     Math.round(Math.min(100, Math.max(0, Number(n) || 0)));
   const flagged: SentenceResult[] = (
@@ -174,9 +195,7 @@ ${truncated}`,
   }
 
   // Fill in any sentences not flagged by Claude as human
-  const flaggedTexts = new Set(
-    flagged.map((s) => s.text),
-  );
+  const flaggedTexts = new Set(flagged.map((s) => s.text));
   const humanSentences: SentenceResult[] = analyzable
     .filter((s) => !flaggedTexts.has(s))
     .map((s) => ({
