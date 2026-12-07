@@ -1,20 +1,20 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { Fact, LegalHead } from "@/components/Legal";
-import { LEGAL_COMPLETE } from "@/lib/legal";
+import { LEGAL, PRIVACY_COMPLETE } from "@/lib/legal";
 
 export const metadata: Metadata = {
   title: "Privacy",
   description: "What Checkmate does with your account details and the documents you upload.",
-  robots: { index: LEGAL_COMPLETE },
+  robots: { index: PRIVACY_COMPLETE },
 };
 
 export default function PrivacyPage() {
   return (
     <>
-      <LegalHead title="Privacy" />
+      <LegalHead title="Privacy" complete={PRIVACY_COMPLETE} />
       <p>
-        Checkmate is run by <Fact k="operator" />, who decide how your personal data is used. Contact: <Fact k="email" />, or write to <Fact k="address" />.
+        Checkmate is run by <Fact k="operator" />, who decide how your personal data is used. Contact: <Fact k="email" />{LEGAL.address.trim() && <>, or write to <Fact k="address" /></>}.
       </p>
 
       <h2>In short</h2>
@@ -45,6 +45,7 @@ export default function PrivacyPage() {
         <div><dt>Supabase</dt><dd>Stores accounts, documents and reports, and handles sign-in and account emails. Region: <Fact k="databaseRegion" />.</dd></div>
         <div><dt>Stripe</dt><dd>Handles payments. We send your email address and account reference. See <a className="link" href="https://stripe.com/gb/privacy">Stripe&apos;s privacy policy</a>.</dd></div>
         <div><dt>Website hosting</dt><dd><Fact k="hosting" />.</dd></div>
+        <div><dt>Email</dt><dd>Emails you send to <Fact k="email" /> are forwarded by ImprovMX to an inbox run by Google.</dd></div>
       </dl>
       <p>We may also share data where the law requires it.</p>
 

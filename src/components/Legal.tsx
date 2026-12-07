@@ -19,12 +19,12 @@ export function Fact({ k }: { k: LegalKey }) {
   return value ? <>{value}</> : <strong className="gap">[{GAP[k]} to be added]</strong>;
 }
 
-export function LegalHead({ title }: { title: string }) {
+export function LegalHead({ title, complete = LEGAL_COMPLETE }: { title: string; complete?: boolean }) {
   return (
     <>
       <h1>{title}</h1>
       <p className="hint">Last updated: <Fact k="updated" /></p>
-      {!LEGAL_COMPLETE && (
+      {!complete && (
         <p className="notice notice-error" role="note">
           <strong>Draft.</strong> Details marked in brackets are missing. This page isn&apos;t final and shouldn&apos;t be relied on.
         </p>
